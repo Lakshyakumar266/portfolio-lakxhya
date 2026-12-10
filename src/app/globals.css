@@ -7,7 +7,7 @@
 :root {
   /* Core palette */
   --primary: oklch(15.906% 0 0);
-  --primary-dark: #0b0b0d;
+  --primary-dark: #0a0a0a;
   --primary-foreground: var(--base-100);
   --secondary: oklch(21.455% 0.001 17.278);
   --secondary-foreground: var(--base-100);
@@ -15,8 +15,8 @@
   --accent-foreground: var(--base-100);
   --neutral: oklch(0% 0 0);
 
-  /* Base — glossy warm-pearl whites */
-  --base-100: oklch(99.2% 0.003 240);
+  /* Base — crisp warm-white */
+  --base-100: #fcfcfb;
   --base-200: oklch(96.8% 0.006 240);
   --base-300: oklch(92.5% 0.008 240);
 
@@ -69,7 +69,7 @@
 .dark {
   /* Core palette */
   --primary: oklch(94% 0 0);
-  --primary-dark: #0b0b0d;
+  --primary-dark: #0a0a0a;
   --primary-foreground: var(--base-100);
   --secondary: oklch(82% 0.001 17.278);
   --secondary-foreground: var(--base-100);
@@ -78,7 +78,7 @@
   --neutral: oklch(100% 0 0);
 
   /* Base */
-  --base-100: oklch(15.906% 0 0);
+  --base-100: #0a0a0a;
   --base-200: oklch(21.455% 0.001 17.278);
   --base-300: oklch(26.861% 0 0);
 
@@ -178,14 +178,14 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  /* Typography */
-  --font-sans: var(--font-schibsted), var(--font-inter), Helvetica, sans-serif;
-  --font-inter: var(--font-inter), Helvetica, sans-serif;
-  --font-schibsted: var(--font-schibsted), sans-serif;
-  --font-geist: var(--font-geist), monospace;
-  --font-mono: var(--font-geist-mono);
-  --font-heading:
-    var(--font-schibsted), var(--font-inter), Helvetica, sans-serif;
+  /* Typography — Hanken Grotesk + Newsreader + Geist Mono */
+  --font-sans: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-inter: var(--font-sans);
+  --font-schibsted: var(--font-heading);
+  --font-geist: var(--font-serif);
   /* Radii */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -200,27 +200,66 @@
   border-color: var(--border);
 }
 
+:root {
+  --scrollbar-thumb: rgba(0, 0, 0, 0.15);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.35);
+}
+
+.dark {
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+}
+
 html {
   background: var(--background);
   scroll-behavior: auto;
 }
 
-/* Glossy light-mode radial highlight */
-:root html,
-html:not(.dark) {
-  background-image: radial-gradient(
-    ellipse 80% 50% at 50% -10%,
-    oklch(97% 0.012 240 / 0.6) 0%,
-    transparent 70%
-  );
-  background-attachment: fixed;
+/* Custom sleek 6px pill scrollbar (matches dark/light background track) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--background);
+}
+
+/* Firefox fallback only — Chrome 121+ disables ::-webkit-scrollbar if scrollbar-width is set */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--background);
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
 
 @layer base {
@@ -234,6 +273,178 @@ body {
 
   html {
     @apply font-sans;
+  }
+}
+
+/* Avatar toggle glitch + scanlines (inspired by jdhruv.dev) */
+.avatar-glitch {
+  isolation: isolate;
+}
+
+.avatar-glitch__trigger,
+.avatar-glitch__trigger img {
+  transform: translateZ(0);
+}
+
+.avatar-glitch[data-glitching='true'] .avatar-glitch__trigger {
+  animation: 0.45s steps(8) 0s 1 normal both running avatar-glitch-body;
+}
+
+.avatar-glitch[data-glitching='true'] .avatar-glitch__trigger img {
+  animation: 0.45s steps(8) 0s 1 normal both running avatar-glitch-image;
+}
+
+.avatar-glitch__scanlines,
+.avatar-glitch__rgb {
+  opacity: 0;
+}
+
+.avatar-glitch[data-glitching='true'] .avatar-glitch__scanlines,
+.avatar-glitch[data-glitching='true'] .avatar-glitch__rgb {
+  opacity: 1;
+}
+
+.avatar-glitch__scanlines {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--background) 0%, transparent) 0%,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      color-mix(in oklab, var(--foreground) 12%, transparent) 2px,
+      color-mix(in oklab, var(--foreground) 12%, transparent) 4px
+    );
+  mix-blend-mode: soft-light;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.animate-scanline {
+  animation: scanline 6s linear infinite;
+}
+
+.avatar-glitch__rgb {
+  mix-blend-mode: screen;
+}
+
+.avatar-glitch[data-glitching='true'] .avatar-glitch__scanlines {
+  animation: 0.45s steps(10) 0s 1 normal both running avatar-glitch-scanlines;
+}
+
+.avatar-glitch[data-glitching='true'] .avatar-glitch__rgb {
+  animation: 0.45s steps(6) 0s 1 normal both running avatar-glitch-rgb;
+}
+
+@keyframes avatar-glitch-body {
+  0%,
+  100% {
+    filter: none;
+    transform: translate(0);
+  }
+  15% {
+    transform: translate(-3px);
+  }
+  30% {
+    filter: hue-rotate(90deg);
+    transform: translate(3px);
+  }
+  50% {
+    filter: none;
+    transform: translate(-4px);
+  }
+  70% {
+    filter: brightness(1.18);
+    transform: translate(3px);
+  }
+  85% {
+    transform: translate(-1px);
+  }
+}
+
+@keyframes avatar-glitch-image {
+  0%,
+  100% {
+    clip-path: inset(0);
+    transform: translate(0);
+  }
+  18% {
+    clip-path: inset(12% 0 80%);
+    transform: translate(-6px);
+  }
+  34% {
+    clip-path: inset(75% 0 12%);
+    transform: translate(6px);
+  }
+  52% {
+    clip-path: inset(38% 0 46%);
+    transform: translate(-8px);
+  }
+  70% {
+    clip-path: inset(58% 0 28%);
+    transform: translate(6px);
+  }
+  86% {
+    clip-path: inset(22% 0 68%);
+    transform: translate(-3px);
+  }
+}
+
+@keyframes avatar-glitch-rgb {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0);
+  }
+  20% {
+    opacity: 0.75;
+    background: rgba(255, 37, 113, 0.28);
+    transform: translate(6px);
+  }
+  45% {
+    opacity: 0.6;
+    background: rgba(38, 227, 255, 0.28);
+    transform: translate(-6px);
+  }
+  70% {
+    opacity: 0.5;
+    background: rgba(112, 255, 153, 0.22);
+    transform: translate(3px);
+  }
+}
+
+@keyframes avatar-glitch-scanlines {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-glitch[data-glitching='true'] .avatar-glitch__trigger,
+  .avatar-glitch[data-glitching='true'] .avatar-glitch__trigger img,
+  .avatar-glitch[data-glitching='true'] .avatar-glitch__scanlines,
+  .avatar-glitch[data-glitching='true'] .avatar-glitch__rgb {
+    animation: none;
+    filter: none;
+    opacity: 0;
+    transform: none;
   }
 }
 

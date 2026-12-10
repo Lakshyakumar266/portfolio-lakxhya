@@ -1,26 +1,32 @@
 import type { Metadata } from 'next';
-import { Inter, Schibsted_Grotesk, Geist } from 'next/font/google';
+import { Hanken_Grotesk, Newsreader, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/hooks/theme-provider';
 import { SmoothScroll } from '@/components/smooth-scroll';
+import { PageLoader } from '@/components/page-loader';
+import { PageTransition } from '@/components/page-transition';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/footer';
 
-const inter = Inter({
+const hanken = Hanken_Grotesk({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-hanken',
   display: 'swap',
 });
 
-const schibsted = Schibsted_Grotesk({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  variable: '--font-schibsted',
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-newsreader',
   display: 'swap',
 });
 
-const geist = Geist({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  variable: '--font-geist',
+  weight: ['400', '500', '600'],
+  variable: '--font-geist-mono',
   display: 'swap',
 });
 
@@ -100,22 +106,23 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${schibsted.variable} ${geist.variable} h-full antialiased`}
+      className={`${hanken.variable} ${newsreader.variable} ${geistMono.variable} min-h-full antialiased`}
     >
       <head>
         <meta property="og:logo" content={socialLogo} />
       </head>
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
           enableSystem
           disableTransitionOnChange
         >
+          <PageLoader />
           <SmoothScroll />
 
           <Navbar />
-          {children}
+          <PageTransition>{children}</PageTransition>
           {/* FOOTER */}
           <Footer />
         </ThemeProvider>

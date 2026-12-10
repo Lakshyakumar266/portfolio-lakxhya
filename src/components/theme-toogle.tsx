@@ -5,10 +5,15 @@ import { flushSync } from 'react-dom';
 import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+  playThemeTransitionSound,
+  preloadThemeAudio,
+  stopThemeTransitionSound,
+} from '@/lib/theme-sound';
 
-const DEFAULT_GIF_URL =
-  'https://media.tenor.com/cyORI7kwShQAAAAi/shigure-ui-dance.gif';
-const DEFAULT_GIF_DURATION = 2000;
+const DEFAULT_GIF_URL = '/animations/giphy-mask.gif';
+const DEFAULT_MUSIC_URL = '/audio/shikanoko.mp3';
+const DEFAULT_GIF_DURATION = 2600;
 const BASE_STYLE_ID = 'theme-switch-base-style';
 const ANIMATION_STYLE_ID = 'theme-switch-style';
 
@@ -67,6 +72,7 @@ export interface ModeToggleProps extends React.ComponentProps<'button'> {
   variant?: 'outline' | 'ghost';
   iconClassName?: string;
   gifUrl?: string;
+  musicUrl?: string;
   duration?: number;
 }
 
@@ -77,6 +83,7 @@ export function ModeToggle({
   variant = 'ghost',
   iconClassName,
   gifUrl = DEFAULT_GIF_URL,
+  musicUrl = DEFAULT_MUSIC_URL,
   duration: customDuration = DEFAULT_GIF_DURATION,
   onClick,
   ...props
@@ -92,19 +99,22 @@ export function ModeToggle({
   React.useEffect(() => {
     injectBaseStyles();
 
-    // Warm the browser cache so the mask GIF is ready on the first toggle.
+    // Warm browser cache for both the mask GIF and transition music.
     if (gifUrl) {
       const preload = new Image();
-      preload.crossOrigin = 'anonymous';
       preload.src = gifUrl;
+    }
+    if (musicUrl) {
+      preloadThemeAudio(musicUrl);
     }
 
     return () => {
       if (cleanupTimerRef.current !== null) {
         window.clearTimeout(cleanupTimerRef.current);
       }
+      stopThemeTransitionSound();
     };
-  }, [gifUrl]);
+  }, [gifUrl, musicUrl]);
 
   const isDark = resolvedTheme === 'dark';
 
@@ -184,6 +194,12 @@ export function ModeToggle({
       `;
       document.head.appendChild(styleElement);
 
+      void playThemeTransitionSound({
+        durationMs: duration,
+        toDark: willBeDark,
+        musicUrl,
+      });
+
       try {
         await document.startViewTransition(() => {
           flushSync(() => {
@@ -200,7 +216,7 @@ export function ModeToggle({
         cleanupTimerRef.current = null;
       }, duration);
     },
-    [customDuration, gifUrl, onClick, setTheme],
+    [customDuration, gifUrl, musicUrl, onClick, setTheme],
   );
 
   return (

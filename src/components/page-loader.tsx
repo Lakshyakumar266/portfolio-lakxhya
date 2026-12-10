@@ -1,0 +1,63 @@
+'use client';
+
+import * as React from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+
+export function PageLoader() {
+  const [visible, setVisible] = React.useState(true);
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+
+  React.useEffect(() => {
+    if (!visible) {
+      delete document.documentElement.dataset.pageLoading;
+      window.dispatchEvent(new Event('page-loader:unlock'));
+      return;
+    }
+
+    document.documentElement.dataset.pageLoading = 'true';
+    window.dispatchEvent(new Event('page-loader:lock'));
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const immediate = window.setTimeout(() => setVisible(false), 0);
+      return () => window.clearTimeout(immediate);
+    }
+
+    // Matches animeshh.me timing (~2.5s loader + 200ms settle before 1.1s exit)
+    const timer = window.setTimeout(() => setVisible(false), 2700);
+    return () => window.clearTimeout(timer);
+  }, [visible]);
+
+  React.useEffect(() => {
+    return () => {
+      delete document.documentElement.dataset.pageLoading;
+      window.dispatchEvent(new Event('page-loader:unlock'));
+    };
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          key="page-loader"
+          aria-hidden="true"
+          initial={false}
+          exit={{ y: '-100%' }}
+          transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-background overscroll-none touch-none"
+        >
+          <video
+            ref={videoRef}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="w-64"
+          >
+            <source src="/loader.mp4" type="video/mp4" />
+          </video>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
