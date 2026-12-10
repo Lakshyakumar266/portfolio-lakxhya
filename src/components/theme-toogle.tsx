@@ -1,36 +1,207 @@
 'use client';
 
 import * as React from 'react';
+import { flushSync } from 'react-dom';
 import { useTheme } from 'next-themes';
 import { Moon, Sun } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import { cn } from '@/lib/utils';
+
+const DEFAULT_GIF_URL =
+  'https://media.tenor.com/cyORI7kwShQAAAAi/shigure-ui-dance.gif';
+const DEFAULT_GIF_DURATION = 2000;
+const BASE_STYLE_ID = 'theme-switch-base-style';
+const ANIMATION_STYLE_ID = 'theme-switch-style';
+
+const EXPO_IN_EASING =
+  'linear(' +
+  '0 0%, 0.0085 31.26%, 0.0167 40.94%, 0.0289 48.86%,' +
+  '0.0471 55.92%, 0.0717 61.99%, 0.1038 67.32%,' +
+  '0.1443 72.07%, 0.1989 76.7%, 0.2659 80.89%,' +
+  '0.3465 84.71%, 0.4419 88.22%, 0.554 91.48%,' +
+  '0.6835 94.51%, 0.8316 97.34%, 1 100%' +
+  ')';
+
+function injectBaseStyles() {
+  if (typeof window === 'undefined' || document.getElementById(BASE_STYLE_ID)) {
+    return;
+  }
+
+  const style = document.createElement('style');
+  style.id = BASE_STYLE_ID;
+  const isHighResolution =
+    window.innerWidth >= 3000 || window.innerHeight >= 2000;
+
+  style.textContent = `
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+      ${isHighResolution ? 'transform: translateZ(0);' : ''}
+    }
+
+    ${
+      isHighResolution
+        ? `
+    ::view-transition-group(root),
+    ::view-transition-image-pair(root),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      backface-visibility: hidden;
+      perspective: 1000px;
+      transform: translate3d(0, 0, 0);
+    }
+    `
+        : ''
+    }
+  `;
+
+  document.head.appendChild(style);
+}
 
 /**
  * ThemeToggle — single button, no dropdown.
- * Clicking cycles: light <-> dark.
- * Default (system) resolves to the OS preference on first render.
- * Icon animates out upward and new one drops in from below.
+ * Clicking cycles: light <-> dark using a Custom GIF View Transition mask
+ * (matching MinhOmega/react-theme-switch-animation).
  */
 export interface ModeToggleProps extends React.ComponentProps<'button'> {
   variant?: 'outline' | 'ghost';
   iconClassName?: string;
+  gifUrl?: string;
+  duration?: number;
 }
+
+const emptySubscribe = () => () => {};
 
 export function ModeToggle({
   className,
   variant = 'ghost',
   iconClassName,
+  gifUrl = DEFAULT_GIF_URL,
+  duration: customDuration = DEFAULT_GIF_DURATION,
+  onClick,
   ...props
 }: ModeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
+  const mounted = React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const cleanupTimerRef = React.useRef<number | null>(null);
 
-  React.useEffect(() => setMounted(true), []);
+  React.useEffect(() => {
+    injectBaseStyles();
+
+    // Warm the browser cache so the mask GIF is ready on the first toggle.
+    if (gifUrl) {
+      const preload = new Image();
+      preload.crossOrigin = 'anonymous';
+      preload.src = gifUrl;
+    }
+
+    return () => {
+      if (cleanupTimerRef.current !== null) {
+        window.clearTimeout(cleanupTimerRef.current);
+      }
+    };
+  }, [gifUrl]);
 
   const isDark = resolvedTheme === 'dark';
 
-  const toggle = () => setTheme(isDark ? 'light' : 'dark');
+  const toggle = React.useCallback(
+    async (event: React.MouseEvent<HTMLButtonElement>) => {
+      onClick?.(event);
+      if (event.defaultPrevented) return;
+
+      const currentlyDark = document.documentElement.classList.contains('dark');
+      const willBeDark = !currentlyDark;
+      const nextTheme = willBeDark ? 'dark' : 'light';
+
+      if (
+        typeof document === 'undefined' ||
+        !document.startViewTransition ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        setTheme(nextTheme);
+        return;
+      }
+
+      if (cleanupTimerRef.current !== null) {
+        window.clearTimeout(cleanupTimerRef.current);
+        cleanupTimerRef.current = null;
+      }
+
+      const existingStyle = document.getElementById(ANIMATION_STYLE_ID);
+      if (existingStyle) {
+        existingStyle.remove();
+      }
+
+      const isHighResolution =
+        window.innerWidth >= 3000 || window.innerHeight >= 2000;
+      const duration = isHighResolution
+        ? Math.max(customDuration * 0.8, 500)
+        : customDuration;
+
+      const styleElement = document.createElement('style');
+      styleElement.id = ANIMATION_STYLE_ID;
+      styleElement.textContent = `
+        ::view-transition-group(root) {
+          animation-duration: ${duration}ms;
+          animation-timing-function: ease;
+          animation-timing-function: ${EXPO_IN_EASING};
+        }
+
+        ::view-transition-new(root) {
+          mask: url('${gifUrl}') center / 0 no-repeat;
+          animation: gifMaskScale ${duration}ms ease;
+          animation: gifMaskScale ${duration}ms ${EXPO_IN_EASING};
+          animation-fill-mode: both;
+          will-change: mask-size;
+        }
+
+        ::view-transition-old(root),
+        .dark::view-transition-old(root) {
+          animation: gifMaskScale ${duration}ms ease;
+          animation: gifMaskScale ${duration}ms ${EXPO_IN_EASING};
+          animation-fill-mode: both;
+          z-index: -1;
+        }
+
+        @keyframes gifMaskScale {
+          0% {
+            mask-size: 0;
+          }
+          10% {
+            mask-size: 50vmax;
+          }
+          90% {
+            mask-size: 50vmax;
+          }
+          100% {
+            mask-size: 2000vmax;
+          }
+        }
+      `;
+      document.head.appendChild(styleElement);
+
+      try {
+        await document.startViewTransition(() => {
+          flushSync(() => {
+            setTheme(nextTheme);
+          });
+          document.documentElement.classList.toggle('dark', willBeDark);
+        }).ready;
+      } catch {
+        // Transition skipped or aborted; theme is still applied.
+      }
+
+      cleanupTimerRef.current = window.setTimeout(() => {
+        document.getElementById(ANIMATION_STYLE_ID)?.remove();
+        cleanupTimerRef.current = null;
+      }, duration);
+    },
+    [customDuration, gifUrl, onClick, setTheme],
+  );
 
   return (
     <button
@@ -48,45 +219,22 @@ export function ModeToggle({
         'inline-flex items-center justify-center text-sm font-medium',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
         'disabled:pointer-events-none disabled:opacity-50',
-        'overflow-hidden relative cursor-pointer',
+        'overflow-hidden relative cursor-pointer transition-[color,background-color,transform] duration-150 active:scale-95',
         variant === 'ghost'
-          ? 'rounded-lg text-muted-foreground hover:text-foreground hover:bg-neutral-100 dark:hover:bg-neutral-800/60 transition-colors duration-150'
-          : 'rounded-md size-9 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors duration-150',
+          ? 'rounded-lg text-muted-foreground hover:text-foreground hover:bg-neutral-100 dark:hover:bg-neutral-800/60'
+          : 'rounded-md size-9 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground',
         className,
       )}
       {...props}
     >
-      {/* AnimatePresence swaps icons with a vertical slide */}
-      <AnimatePresence mode="popLayout" initial={false}>
-        {mounted ? (
-          isDark ? (
-            <motion.span
-              key="sun"
-              initial={{ opacity: 0, y: 8, scale: 0.8 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.8 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center justify-center"
-            >
-              <Sun className={cn('size-[1.1rem]', iconClassName)} />
-            </motion.span>
-          ) : (
-            <motion.span
-              key="moon"
-              initial={{ opacity: 0, y: 8, scale: 0.8 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.8 }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center justify-center"
-            >
-              <Moon className={cn('size-[1.1rem]', iconClassName)} />
-            </motion.span>
-          )
-        ) : (
-          /* Placeholder while SSR — prevents layout shift */
-          <span className={cn('size-[1.1rem]', iconClassName)} />
-        )}
-      </AnimatePresence>
+      <div className="relative size-full" aria-hidden="true">
+        <span className="absolute inset-0 hidden items-center justify-center dark:flex">
+          <Sun className={cn('size-[1.1rem]', iconClassName)} />
+        </span>
+        <span className="absolute inset-0 flex items-center justify-center dark:hidden">
+          <Moon className={cn('size-[1.1rem]', iconClassName)} />
+        </span>
+      </div>
     </button>
   );
 }
