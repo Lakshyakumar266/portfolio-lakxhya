@@ -39,7 +39,7 @@
   --popover-foreground: var(--primary);
 
   --muted: var(--base-200);
-  --muted-foreground: var(--secondary);
+  --muted-foreground: oklch(50% 0.005 240);
 
   --border: var(--base-300);
   --input: var(--base-300);
@@ -97,7 +97,7 @@
   --popover-foreground: var(--primary);
 
   --muted: var(--base-300);
-  --muted-foreground: var(--secondary);
+  --muted-foreground: oklch(62% 0.005 240);
 
   --border: var(--base-300);
   --input: var(--base-300);

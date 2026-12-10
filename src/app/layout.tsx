@@ -5,6 +5,7 @@ import { ThemeProvider } from '@/hooks/theme-provider';
 import { SmoothScroll } from '@/components/smooth-scroll';
 import { PageLoader } from '@/components/page-loader';
 import { PageTransition } from '@/components/page-transition';
+import { HomeHero } from '@/components/home/hero';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/footer';
 
@@ -121,6 +122,7 @@ export default function RootLayout({
           <PageLoader />
           <SmoothScroll />
 
+          <HomeHero />
           <Navbar />
           <PageTransition>{children}</PageTransition>
           {/* FOOTER */}

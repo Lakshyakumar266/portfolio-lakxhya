@@ -230,19 +230,28 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Centerpiece Name + MagicUI Text 3D Flip Taglines */}
+          {/* Centerpiece Name + Theme Toggle + Taglines */}
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <h1 className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] text-foreground">
-              <span className="text-[22px] sm:text-[28px]">Lakshya Kumar </span>
-              <span className="inline-flex items-baseline gap-1.5 font-normal">
-                <span className="font-sans text-xs font-medium text-muted-foreground sm:text-sm">
-                  aka
+            <div className="flex items-center justify-between gap-2">
+              <h1 className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] text-foreground">
+                <span className="text-[22px] sm:text-[28px]">
+                  Lakshya Kumar{' '}
                 </span>
-                <em className="font-serif text-[24px] font-medium italic text-foreground sm:text-[31px]">
-                  Lakxhya
-                </em>
-              </span>
-            </h1>
+                <span className="inline-flex items-baseline gap-1.5 font-normal">
+                  <span className="font-sans text-xs font-medium text-muted-foreground sm:text-sm">
+                    aka
+                  </span>
+                  <em className="font-serif text-[24px] font-medium italic text-foreground sm:text-[31px]">
+                    Lakxhya
+                  </em>
+                </span>
+              </h1>
+
+              <ModeToggle
+                className="size-8 shrink-0 rounded-lg hover:bg-foreground/[0.05] sm:size-9"
+                iconClassName="size-4"
+              />
+            </div>
 
             <div className="min-h-6 min-w-0">
               <BlurTextCycle
@@ -342,11 +351,6 @@ export default function Navbar() {
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-
-          <ModeToggle
-            className="size-7 shrink-0 rounded-lg hover:bg-foreground/[0.05] sm:size-8"
-            iconClassName="size-3.5 sm:size-4"
-          />
         </motion.nav>
 
         <div className="mt-3.5 border-t border-dashed border-border/80 sm:mt-4" />
