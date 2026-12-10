@@ -152,6 +152,22 @@ export function ModeToggle({
         ? Math.max(customDuration * 0.8, 500)
         : customDuration;
 
+      // Keep the portrait dancer (~320x462) comfortably framed at ~46% viewport height
+      // across phones, laptops, and large monitors instead of overflowing vertically.
+      const maskWidth = Math.round(
+        Math.max(
+          180,
+          Math.min(
+            window.innerWidth * 0.56,
+            window.innerHeight * 0.46 * (320 / 462),
+            360,
+          ),
+        ),
+      );
+      const endMaskWidth = Math.round(
+        Math.max(window.innerWidth, window.innerHeight) * 20,
+      );
+
       const styleElement = document.createElement('style');
       styleElement.id = ANIMATION_STYLE_ID;
       styleElement.textContent = `
@@ -162,7 +178,7 @@ export function ModeToggle({
         }
 
         ::view-transition-new(root) {
-          mask: url('${gifUrl}') center / 0 no-repeat;
+          mask: url('${gifUrl}') center / 0px no-repeat;
           animation: gifMaskScale ${duration}ms ease;
           animation: gifMaskScale ${duration}ms ${EXPO_IN_EASING};
           animation-fill-mode: both;
@@ -179,16 +195,16 @@ export function ModeToggle({
 
         @keyframes gifMaskScale {
           0% {
-            mask-size: 0;
+            mask-size: 0px;
           }
           10% {
-            mask-size: 50vmax;
+            mask-size: ${maskWidth}px;
           }
           90% {
-            mask-size: 50vmax;
+            mask-size: ${maskWidth}px;
           }
           100% {
-            mask-size: 2000vmax;
+            mask-size: ${endMaskWidth}px;
           }
         }
       `;
