@@ -160,7 +160,7 @@ export default function Navbar() {
   }, [shouldReduceMotion]);
 
   return (
-    <header className="w-full">
+    <header id="site-navbar" className="w-full">
       <div className="relative mx-auto max-w-3xl px-3 pt-6 pb-0 sm:px-6 sm:pt-10">
         {/* Centerpiece Profile Identity Row */}
         <motion.div
