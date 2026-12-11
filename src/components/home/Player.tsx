@@ -56,7 +56,7 @@ function Player() {
         </h2>
         <p className="text-sm text-muted-foreground font-inter max-w-md">
           The soundscapes and grooves running while brainstorming, building, and
-          crafting stuff&apos;s.
+          crafting software.
         </p>
       </div>
       {/* Player Container */}

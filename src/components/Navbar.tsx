@@ -159,6 +159,10 @@ export default function Navbar() {
     }
   }, [shouldReduceMotion]);
 
+  if (pathname.startsWith('/blog/') && pathname !== '/blog') {
+    return null;
+  }
+
   return (
     <header id="site-navbar" className="w-full">
       <div className="relative mx-auto max-w-3xl px-3 pt-6 pb-0 sm:px-6 sm:pt-10">
@@ -183,7 +187,7 @@ export default function Navbar() {
                 alt={item.alt}
                 fill
                 sizes="(min-width: 640px) 192px, 160px"
-                priority
+                priority={idx === 0}
                 className={cn(
                   'pointer-events-none object-cover transition-[opacity,filter,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]',
                   idx === avatarIndex
@@ -203,7 +207,7 @@ export default function Navbar() {
                 backgroundSize: '100% 4px',
               }}
             >
-              <div className="animate-scanline absolute inset-x-0 top-0 h-full bg-gradient-to-b from-transparent via-white/20 to-transparent blur-[1px]" />
+              <div className="animate-scanline absolute inset-x-0 top-0 h-full bg-linear-to-b from-transparent via-white/20 to-transparent blur-[1px]" />
             </div>
 
             {/* Glitch burst overlays on switch */}
@@ -233,22 +237,41 @@ export default function Navbar() {
           {/* Centerpiece Name + Theme Toggle + Taglines */}
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <div className="flex items-center justify-between gap-2">
-              <h1 className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] text-foreground">
-                <span className="text-[22px] sm:text-[28px]">
-                  Lakshya Kumar{' '}
-                </span>
-                <span className="inline-flex items-baseline gap-1.5 font-normal">
-                  <span className="font-sans text-xs font-medium text-muted-foreground sm:text-sm">
-                    aka
+              {pathname === '/' ? (
+                <h1 className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] text-foreground">
+                  <span className="text-[22px] sm:text-[28px]">
+                    Lakshya Kumar{' '}
                   </span>
-                  <em className="font-serif text-[24px] font-medium italic text-foreground sm:text-[31px]">
-                    Lakxhya
-                  </em>
-                </span>
-              </h1>
+                  <span className="inline-flex items-baseline gap-1.5 font-normal">
+                    <span className="font-sans text-xs font-medium text-muted-foreground sm:text-sm">
+                      aka
+                    </span>
+                    <em className="font-serif text-[24px] font-medium italic text-foreground sm:text-[31px]">
+                      Lakxhya
+                    </em>
+                  </span>
+                </h1>
+              ) : (
+                <Link
+                  href="/"
+                  className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] text-foreground hover:opacity-90 transition-opacity"
+                >
+                  <span className="text-[22px] sm:text-[28px]">
+                    Lakshya Kumar{' '}
+                  </span>
+                  <span className="inline-flex items-baseline gap-1.5 font-normal">
+                    <span className="font-sans text-xs font-medium text-muted-foreground sm:text-sm">
+                      aka
+                    </span>
+                    <em className="font-serif text-[24px] font-medium italic text-foreground sm:text-[31px]">
+                      Lakxhya
+                    </em>
+                  </span>
+                </Link>
+              )}
 
               <ModeToggle
-                className="size-8 shrink-0 rounded-lg hover:bg-foreground/[0.05] sm:size-9"
+                className="size-8 shrink-0 rounded-lg hover:bg-foreground/5 sm:size-9"
                 iconClassName="size-4"
               />
             </div>
@@ -283,7 +306,7 @@ export default function Navbar() {
                     'transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]',
                     isActive
                       ? 'font-medium text-foreground'
-                      : 'text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground',
+                      : 'text-muted-foreground hover:bg-foreground/4.5 hover:text-foreground',
                   )}
                 >
                   <NavUnderline active={isActive} />
@@ -303,7 +326,7 @@ export default function Navbar() {
                   'transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]',
                   isMoreActive
                     ? 'font-medium text-foreground'
-                    : 'text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground data-popup-open:bg-foreground/[0.045] data-popup-open:text-foreground',
+                    : 'text-muted-foreground hover:bg-foreground/4.5 hover:text-foreground data-popup-open:bg-foreground/4.5 data-popup-open:text-foreground',
                 )}
               >
                 <NavUnderline
@@ -340,7 +363,7 @@ export default function Navbar() {
                         'transition-[color,background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98]',
                         isItemActive
                           ? 'bg-foreground/[0.07] font-medium text-foreground'
-                          : 'text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground focus:bg-foreground/[0.045] focus:text-foreground',
+                          : 'text-muted-foreground hover:bg-foreground/4.5 hover:text-foreground focus:bg-foreground/4.5 focus:text-foreground',
                       )}
                     >
                       <Icon strokeWidth={1.75} className="size-4 shrink-0" />

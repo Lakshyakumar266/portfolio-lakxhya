@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { LinkPreview } from '@/components/ui/link-preview';
+import { DEFAULT_LONG_BIO, DEFAULT_SHORT_BIO_POINTS } from '@/lib/site';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -15,9 +16,30 @@ const HIGHLIGHTS = [
   'Ranchi, Jharkhand, India',
 ] as const;
 
-export function About() {
+function arrayMatches(a?: readonly string[], b?: readonly string[]): boolean {
+  if (!a || !b || a.length !== b.length) return false;
+  return a.every((v, idx) => v.trim() === b[idx].trim());
+}
+
+export function About({
+  subtitle = 'The path from tinkering to owning production systems end to end.',
+  highlights = HIGHLIGHTS,
+  shortBioPoints,
+  longBio,
+}: {
+  subtitle?: string;
+  highlights?: readonly string[];
+  shortBioPoints?: readonly string[];
+  longBio?: readonly string[];
+}) {
   const [mode, setMode] = React.useState<BioLength>('default');
   const shouldReduceMotion = useReducedMotion();
+
+  const useCustomShort =
+    Boolean(shortBioPoints?.length) &&
+    !arrayMatches(shortBioPoints, DEFAULT_SHORT_BIO_POINTS);
+  const useCustomLong =
+    Boolean(longBio?.length) && !arrayMatches(longBio, DEFAULT_LONG_BIO);
 
   return (
     <motion.section
@@ -42,9 +64,7 @@ export function About() {
           >
             About
           </h2>
-          <p className="font-sans text-sm text-muted-foreground">
-            The path from tinkering to owning production systems end to end.
-          </p>
+          <p className="font-sans text-sm text-muted-foreground">{subtitle}</p>
         </div>
 
         <div
@@ -103,112 +123,123 @@ export function About() {
               transition={{ duration: 0.2, ease: EASE_OUT }}
               className="max-w-[65ch] space-y-4 font-sans text-[15px] leading-[1.72] text-muted-foreground sm:text-[15.5px]"
             >
-              <p className="text-pretty">
-                I&apos;m{' '}
-                <strong className="font-semibold text-foreground">
-                  Lakshya Kumar
-                </strong>{' '}
-                (most folks online know me as{' '}
-                <span className="font-serif text-[1.06em] italic text-foreground">
-                  Lakxhya
-                </span>
-                ) — a self-taught full-stack systems engineer based in{' '}
-                <strong className="font-medium text-foreground">
-                  Ranchi, India
-                </strong>
-                . I got hooked on software by wanting to understand every layer
-                between a user&apos;s click and the metal, from crisp interface
-                motion all the way down to WebSockets, media servers, and
-                deployment pipelines.
-              </p>
+              {useCustomLong && longBio ? (
+                longBio.map((paragraph, i) => (
+                  <p key={i} className="text-pretty">
+                    {paragraph}
+                  </p>
+                ))
+              ) : (
+                <>
+                  <p className="text-pretty">
+                    I&apos;m{' '}
+                    <strong className="font-semibold text-foreground">
+                      Lakshya Kumar
+                    </strong>{' '}
+                    (most folks online know me as{' '}
+                    <span className="font-serif text-[1.06em] italic text-foreground">
+                      Lakxhya
+                    </span>
+                    ) — a self-taught full-stack systems engineer based in{' '}
+                    <strong className="font-medium text-foreground">
+                      Ranchi, India
+                    </strong>
+                    . I got hooked on software by wanting to understand every
+                    layer between a user&apos;s click and the metal, from crisp
+                    interface motion all the way down to WebSockets, media
+                    servers, and deployment pipelines.
+                  </p>
 
-              <p className="text-pretty">
-                Currently, I&apos;m{' '}
-                <strong className="font-semibold text-foreground">
-                  Co-Founder &amp; CTO
-                </strong>{' '}
-                at{' '}
-                <LinkPreview
-                  url="https://hermesworkspace.com"
-                  className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                >
-                  HermesWorkspace
-                </LinkPreview>
-                , where I own the engineering architecture end to end. I built
-                our{' '}
-                <strong className="font-medium text-foreground">
-                  TypeScript &amp; Fastify microservices backend
-                </strong>{' '}
-                powering 4 web apps and a React Native client, engineered a
-                classroom-scale{' '}
-                <strong className="font-medium text-foreground">
-                  WebRTC + mediasoup SFU
-                </strong>{' '}
-                video system with simulcast and H.264, and designed our
-                Redis-backed pub/sub messaging and CI/CD infrastructure.
-              </p>
+                  <p className="text-pretty">
+                    Currently, I&apos;m{' '}
+                    <strong className="font-semibold text-foreground">
+                      Co-Founder &amp; CTO
+                    </strong>{' '}
+                    at{' '}
+                    <LinkPreview
+                      url="https://hermesworkspace.com"
+                      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      HermesWorkspace
+                    </LinkPreview>
+                    , where I own the engineering architecture end to end. I
+                    built our{' '}
+                    <strong className="font-medium text-foreground">
+                      TypeScript &amp; Fastify microservices backend
+                    </strong>{' '}
+                    powering 4 web apps and a React Native client, engineered a
+                    classroom-scale{' '}
+                    <strong className="font-medium text-foreground">
+                      WebRTC + mediasoup SFU
+                    </strong>{' '}
+                    video system with simulcast and H.264, and designed our
+                    Redis-backed pub/sub messaging and CI/CD infrastructure.
+                  </p>
 
-              <p className="text-pretty">
-                Outside of HermesWorkspace, I spend my nights shipping focused
-                builds and wild experiments. Recent projects include{' '}
-                <LinkPreview
-                  url="https://aiakari.tech"
-                  className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                >
-                  AiAkari
-                </LinkPreview>{' '}
-                (a slightly unhinged anime AI Assistant, pairing a 60fps
-                Three.js 3D VRM avatar with full-duplex WebSockets, live Whisper
-                ASR, multi-provider LLMs, and audio-reactive lip sync) and{' '}
-                <LinkPreview
-                  url="https://github.com/Lakshyakumar266/habitrace"
-                  isStatic
-                  imageSrc="/linkPreviews/githubProfile.png"
-                  className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                >
-                  HabitRace
-                </LinkPreview>{' '}
-                (competitive social habit streaks with Express, Prisma, and live
-                Redis leaderboards).
-              </p>
+                  <p className="text-pretty">
+                    Outside of HermesWorkspace, I spend my nights shipping
+                    focused builds and wild experiments. Recent projects include{' '}
+                    <LinkPreview
+                      url="https://aiakari.tech"
+                      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      AiAkari
+                    </LinkPreview>{' '}
+                    (a slightly unhinged anime AI Assistant, pairing a 60fps
+                    Three.js 3D VRM avatar with full-duplex WebSockets, live
+                    Whisper ASR, multi-provider LLMs, and audio-reactive lip
+                    sync) and{' '}
+                    <LinkPreview
+                      url="https://github.com/Lakshyakumar266/habitrace"
+                      isStatic
+                      imageSrc="/linkPreviews/githubProfile.png"
+                      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      HabitRace
+                    </LinkPreview>{' '}
+                    (competitive social habit streaks with Express, Prisma, and
+                    live Redis leaderboards).
+                  </p>
 
-              <p className="text-pretty">
-                I care about ownership, fast feedback loops, and building
-                products that feel intentional in every detail. You can browse
-                my{' '}
-                <Link
-                  href="/work"
-                  className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                >
-                  proof of work
-                </Link>
-                , read my{' '}
-                <Link
-                  href="/resume"
-                  className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                >
-                  resume
-                </Link>
-                , or catch me shipping late on{' '}
-                <LinkPreview
-                  url="https://x.com/lakshyakumar266"
-                  isStatic
-                  imageSrc="/linkPreviews/X.png"
-                  className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                >
-                  X
-                </LinkPreview>{' '}
-                and{' '}
-                <LinkPreview
-                  url="https://github.com/Lakshyakumar266"
-                  isStatic
-                  imageSrc="/linkPreviews/githubProfile.png"
-                  className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                >
-                  GitHub
-                </LinkPreview>
-                .
-              </p>
+                  <p className="text-pretty">
+                    I care about ownership, fast feedback loops, and building
+                    products that feel intentional in every detail. You can
+                    browse my{' '}
+                    <Link
+                      href="/work"
+                      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      proof of work
+                    </Link>
+                    , read my{' '}
+                    <Link
+                      href="/resume"
+                      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      resume
+                    </Link>
+                    , or catch me shipping late on{' '}
+                    <LinkPreview
+                      url="https://x.com/lakshyakumar266"
+                      isStatic
+                      imageSrc="/linkPreviews/X.png"
+                      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      X
+                    </LinkPreview>{' '}
+                    and{' '}
+                    <LinkPreview
+                      url="https://github.com/Lakshyakumar266"
+                      isStatic
+                      imageSrc="/linkPreviews/githubProfile.png"
+                      className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                    >
+                      GitHub
+                    </LinkPreview>
+                    .
+                  </p>
+                </>
+              )}
             </motion.div>
           ) : (
             <motion.ul
@@ -227,66 +258,82 @@ export function About() {
               transition={{ duration: 0.2, ease: EASE_OUT }}
               className="max-w-[65ch] space-y-2.5 font-sans text-[15px] leading-[1.68] text-muted-foreground sm:text-[15.5px]"
             >
-              <li className="flex gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-foreground/50"
-                >
-                  •
-                </span>
-                <span>
-                  <strong className="font-semibold text-foreground">
-                    Co-Founder &amp; CTO at HermesWorkspace
-                  </strong>{' '}
-                  — architecting TypeScript/Fastify microservices, WebRTC +
-                  mediasoup SFU video, and Redis real-time messaging.
-                </span>
-              </li>
-              <li className="flex gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-foreground/50"
-                >
-                  •
-                </span>
-                <span>
-                  Self-taught full-stack systems builder from Ranchi, India —
-                  shipping end-to-end across TypeScript, React, Bun, Python, and
-                  DevOps.
-                </span>
-              </li>
-              <li className="flex gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="font-mono text-foreground/50"
-                >
-                  •
-                </span>
-                <span>
-                  Always building — find recent builds in{' '}
-                  <Link
-                    href="/work"
-                    className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                  >
-                    proof of work
-                  </Link>{' '}
-                  or reach me at{' '}
-                  <a
-                    href="mailto:lakshyakumar0098@gmail.com"
-                    className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
-                  >
-                    lakshyakumar0098@gmail.com
-                  </a>
-                  .
-                </span>
-              </li>
+              {useCustomShort && shortBioPoints ? (
+                shortBioPoints.map((text, idx) => (
+                  <li key={idx} className="flex gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-foreground/50"
+                    >
+                      •
+                    </span>
+                    <span className="text-pretty">{text}</span>
+                  </li>
+                ))
+              ) : (
+                <>
+                  <li className="flex gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-foreground/50"
+                    >
+                      •
+                    </span>
+                    <span>
+                      <strong className="font-semibold text-foreground">
+                        Co-Founder &amp; CTO at HermesWorkspace
+                      </strong>{' '}
+                      — architecting TypeScript/Fastify microservices, WebRTC +
+                      mediasoup SFU video, and Redis real-time messaging.
+                    </span>
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-foreground/50"
+                    >
+                      •
+                    </span>
+                    <span>
+                      Self-taught full-stack systems builder from Ranchi, India
+                      — shipping end-to-end across TypeScript, React, Bun,
+                      Python, and DevOps.
+                    </span>
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-foreground/50"
+                    >
+                      •
+                    </span>
+                    <span>
+                      Always building — find recent builds in{' '}
+                      <Link
+                        href="/work"
+                        className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                      >
+                        proof of work
+                      </Link>{' '}
+                      or reach me at{' '}
+                      <a
+                        href="mailto:lakshyakumar0098@gmail.com"
+                        className="font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-foreground"
+                      >
+                        lakshyakumar0098@gmail.com
+                      </a>
+                      .
+                    </span>
+                  </li>
+                </>
+              )}
             </motion.ul>
           )}
         </AnimatePresence>
 
         {/* Grounded highlights strip */}
         <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-dashed border-neutral-300 pt-4 dark:border-neutral-800">
-          {HIGHLIGHTS.map((item) => (
+          {highlights.map((item) => (
             <span
               key={item}
               className="rounded-md border border-border/70 bg-background/70 px-2.5 py-1 font-mono text-[11.5px] text-muted-foreground"

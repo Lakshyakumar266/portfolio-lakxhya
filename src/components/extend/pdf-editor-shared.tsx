@@ -451,7 +451,8 @@ export function PolygonGlyph({ className, style }: PdfEditorGlyphProps) {
   return <Pentagon className={className} style={style} />;
 }
 export function ImageGlyph({ className, style }: PdfEditorGlyphProps) {
-  return <Image className={className} style={style} />;
+  // eslint-disable-next-line jsx-a11y/alt-text
+  return <Image aria-hidden="true" className={className} style={style} />;
 }
 export function StampGlyph({ className, style }: PdfEditorGlyphProps) {
   return <Stamp className={className} style={style} />;

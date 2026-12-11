@@ -4,7 +4,13 @@ import { motion, useReducedMotion } from 'motion/react';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-export function QuoteSection() {
+export function QuoteSection({
+  quoteText = 'The impediment to action advances action. What stands in the way becomes the way.',
+  quoteAuthor = 'Marcus Aurelius',
+}: {
+  quoteText?: string;
+  quoteAuthor?: string;
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -20,11 +26,10 @@ export function QuoteSection() {
       className="mx-auto w-full max-w-3xl px-4 py-8 text-center sm:px-6 sm:py-10"
     >
       <blockquote className="font-serif text-lg leading-8 text-foreground/85 italic sm:text-xl">
-        &ldquo;The impediment to action advances action. What stands in the way
-        becomes the way.&rdquo;
+        &ldquo;{quoteText}&rdquo;
       </blockquote>
       <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-        Marcus Aurelius
+        {quoteAuthor}
       </p>
     </motion.section>
   );

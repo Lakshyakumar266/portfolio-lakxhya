@@ -66,8 +66,8 @@ export function ScenicBackdrop({ className }: { className?: string }) {
             sizes="100vw"
             quality={100}
             unoptimized
+            loading="lazy"
             className="object-cover object-bottom"
-            priority
           />
         </div>
 
@@ -80,8 +80,8 @@ export function ScenicBackdrop({ className }: { className?: string }) {
             sizes="100vw"
             quality={100}
             unoptimized
+            loading="lazy"
             className="object-cover object-bottom"
-            priority
           />
 
           {/* Dark Mode Ambient Fireflies over the meadow */}

@@ -1926,6 +1926,7 @@ export function PdfEditorSignaturesPanel({
                       togglePlacement(entry.id, SignatureFieldKind.Signature)
                     }
                   >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={entry.signature.previewDataUrl}
                       alt="Signature"
@@ -1950,6 +1951,7 @@ export function PdfEditorSignaturesPanel({
                         togglePlacement(entry.id, SignatureFieldKind.Initials)
                       }
                     >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={entry.initials.previewDataUrl}
                         alt="Initials"

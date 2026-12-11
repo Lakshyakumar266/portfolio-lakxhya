@@ -333,6 +333,7 @@ export function PdfEditorCaptureDialog({ documentId }: { documentId: string }) {
         <InlineDialogPanel>
           <div className="grid place-items-center rounded-lg border bg-muted/40 p-3">
             {result ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={result.url}
                 alt={`Captured area from page ${result.pageIndex + 1}`}
@@ -1103,6 +1104,7 @@ function SignatureUploadZone({
         )}
       >
         {previewUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={previewUrl}
             alt="Uploaded signature"

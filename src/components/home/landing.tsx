@@ -15,7 +15,17 @@ function SectionDivider() {
   );
 }
 
-export function Landing() {
+export function Landing({
+  aboutSubtitle,
+  highlights,
+  shortBioPoints,
+  longBio,
+}: {
+  aboutSubtitle?: string;
+  highlights?: readonly string[];
+  shortBioPoints?: readonly string[];
+  longBio?: readonly string[];
+}) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -31,7 +41,12 @@ export function Landing() {
       className="w-full bg-background transition-colors duration-300"
     >
       {/* ABOUT SECTION */}
-      <About />
+      <About
+        subtitle={aboutSubtitle}
+        highlights={highlights}
+        shortBioPoints={shortBioPoints}
+        longBio={longBio}
+      />
 
       <SectionDivider />
 

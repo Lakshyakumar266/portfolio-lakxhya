@@ -31,8 +31,6 @@ export const LinkPreview = ({
   className,
   width = 200,
   height = 125,
-  quality = 50,
-  layout = 'fixed',
   isStatic = false,
   imageSrc = '',
 }: LinkPreviewProps) => {
@@ -79,8 +77,8 @@ export const LinkPreview = ({
   return (
     <>
       {isMounted ? (
-        <span className="hidden">
-          <Image src={src} width={width} height={height} alt="hidden image" />
+        <span className="hidden" aria-hidden="true">
+          <Image src={src} width={width} height={height} alt="" />
         </span>
       ) : null}
 
