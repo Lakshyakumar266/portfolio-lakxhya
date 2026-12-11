@@ -46,7 +46,7 @@ export function GET() {
     '## Featured Systems & Projects',
     ...PROJECTS.filter((p) => p.projectKind === 'main').map(
       (p) =>
-        `- [${p.title}](${p.liveUrl}) (${p.year}, ${p.role}): ${p.description}`,
+        `- [${p.title}](${p.liveUrl || p.repoUrl || absoluteUrl(`/work#${p.slug}`)}) (${p.year}, ${p.role}): ${p.description}`,
     ),
     '',
     '## Writing & Notes',

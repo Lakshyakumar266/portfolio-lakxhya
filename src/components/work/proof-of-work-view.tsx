@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
+  ChevronDown,
   ChevronsUpDown,
   Code2,
   FolderKanban,
@@ -50,7 +51,6 @@ function ExperiencePositionRow({
 
   return (
     <div className={cn('relative pl-9', !isLast && 'pb-5')}>
-      {/* Vertical timeline connector */}
       {!isLast && (
         <span
           aria-hidden="true"
@@ -58,7 +58,6 @@ function ExperiencePositionRow({
         />
       )}
 
-      {/* Square role icon node */}
       <span
         aria-hidden="true"
         className="absolute top-0.5 left-0 flex size-6 items-center justify-center rounded-md border border-neutral-300/80 bg-neutral-100 text-muted-foreground dark:border-neutral-800 dark:bg-neutral-900"
@@ -183,8 +182,23 @@ function ProjectCard({
   shouldReduceMotion: boolean | null;
 }) {
   const icons = resolveCardLanguages(project);
+  const primaryHref = project.liveUrl || project.repoUrl || null;
   const showSeparateRepo =
-    Boolean(project.repoUrl) && project.repoUrl !== project.liveUrl;
+    Boolean(project.repoUrl) && project.repoUrl !== primaryHref;
+
+  const thumbnailNode = project.thumbnailUrl ? (
+    <Image
+      src={project.thumbnailUrl}
+      alt={`${project.title} overview`}
+      fill
+      sizes="(max-width: 640px) 100vw, 360px"
+      className="object-cover object-center transition-transform duration-300 ease-out group-hover/card:scale-[1.06]"
+    />
+  ) : (
+    <div className="flex size-full items-center justify-center font-mono text-xs text-muted-foreground">
+      {project.title}
+    </div>
+  );
 
   return (
     <motion.article
@@ -203,35 +217,37 @@ function ProjectCard({
       }
       className="group/card relative flex h-full flex-col rounded-xl border border-neutral-200/90 bg-neutral-50/50 p-1.5 shadow-xs transition-[border-color,box-shadow] duration-200 ease-out hover:border-neutral-400/90 hover:shadow-md dark:border-neutral-800/90 dark:bg-[#0e0e0f] dark:hover:border-neutral-700"
     >
-      {/* Thumbnail container matching ramx.in/projects with crisp background/artwork zoom inside overflow-hidden */}
-      <a
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open ${project.title}`}
-        className="relative aspect-video w-full overflow-hidden rounded-[calc(0.75rem-0.25rem)] bg-[#0b0b0c] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:-ring-offset-1 after:ring-black/10 dark:after:ring-white/10"
-      >
-        <Image
-          src={project.thumbnailUrl}
-          alt={`${project.title} overview`}
-          fill
-          sizes="(max-width: 640px) 100vw, 360px"
-          className="object-cover object-center transition-transform duration-300 ease-out group-hover/card:scale-[1.06]"
-        />
-      </a>
+      {primaryHref ? (
+        <a
+          href={primaryHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${project.title}`}
+          className="relative aspect-video w-full overflow-hidden rounded-[calc(0.75rem-0.25rem)] bg-[#0b0b0c] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:-ring-offset-1 after:ring-black/10 dark:after:ring-white/10"
+        >
+          {thumbnailNode}
+        </a>
+      ) : (
+        <div className="relative aspect-video w-full overflow-hidden rounded-[calc(0.75rem-0.25rem)] bg-[#0b0b0c] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:-ring-offset-1 after:ring-black/10 dark:after:ring-white/10">
+          {thumbnailNode}
+        </div>
+      )}
 
-      {/* Body matching ramx.in card layout */}
       <div className="flex flex-1 flex-col gap-1.5 px-2 pt-2.5 pb-1.5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-sans text-base font-semibold leading-tight text-balance text-foreground">
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline underline-offset-4"
-            >
-              {project.title}
-            </a>
+            {primaryHref ? (
+              <a
+                href={primaryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline underline-offset-4"
+              >
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
           </h3>
           <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
             {project.year}
@@ -242,7 +258,6 @@ function ProjectCard({
           {project.description}
         </p>
 
-        {/* Bottom bar: Colored SVG language icons left + Repo / Hover arrow right */}
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           <ul
             aria-label="Technologies"
@@ -268,20 +283,134 @@ function ProjectCard({
                 <GithubIcon className="size-3.5" />
               </a>
             )}
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-hidden="true"
-              tabIndex={-1}
-              className="inline-flex items-center text-muted-foreground opacity-0 transition-[opacity,transform] duration-150 ease-out group-hover/card:translate-x-0.5 group-hover/card:opacity-100"
-            >
-              <ArrowRight className="size-4" />
-            </a>
+            {primaryHref && (
+              <a
+                href={primaryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-hidden="true"
+                tabIndex={-1}
+                className="inline-flex items-center text-muted-foreground opacity-0 transition-[opacity,transform] duration-150 ease-out group-hover/card:translate-x-0.5 group-hover/card:opacity-100"
+              >
+                <ArrowRight className="size-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>
     </motion.article>
+  );
+}
+
+function MiniProjectAccordionRow({
+  project,
+  defaultOpen,
+  shouldReduceMotion,
+}: {
+  project: ProjectEntry;
+  defaultOpen: boolean;
+  shouldReduceMotion: boolean | null;
+}) {
+  const [open, setOpen] = React.useState(defaultOpen);
+  const icons = resolveCardLanguages(project);
+
+  return (
+    <li
+      id={project.slug}
+      className="border-b border-dashed border-neutral-300 dark:border-neutral-800"
+    >
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        className="group/row flex w-full cursor-pointer items-center gap-4 py-3 text-left outline-none [-webkit-tap-highlight-color:transparent] focus-visible:bg-muted/50"
+      >
+        <span className="min-w-0 flex-1 truncate font-sans text-base font-semibold leading-[1.35] text-foreground transition-colors group-hover/row:text-foreground/85">
+          {project.title}
+        </span>
+        <span className="shrink-0 font-mono text-sm tabular-nums text-muted-foreground">
+          {project.year}
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          className={cn(
+            'size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out',
+            open && 'rotate-180',
+          )}
+        />
+      </button>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={
+              shouldReduceMotion ? { opacity: 1 } : { height: 0, opacity: 0 }
+            }
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : { height: 'auto', opacity: 1 }
+            }
+            exit={
+              shouldReduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }
+            }
+            transition={
+              shouldReduceMotion
+                ? { duration: 0 }
+                : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+            }
+            className="overflow-hidden"
+          >
+            <div className="space-y-3 pb-4">
+              <p className="max-w-[65ch] text-sm leading-[1.6] text-pretty text-muted-foreground">
+                {project.description}
+              </p>
+
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-7 items-center gap-1 rounded-lg border border-neutral-300 bg-background px-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900"
+                    >
+                      <span>Live site</span>
+                      <ArrowUpRight className="size-3.5 text-muted-foreground" />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-7 items-center gap-1 rounded-lg border border-neutral-300 bg-background px-2.5 font-mono text-xs font-medium text-foreground transition-colors hover:bg-neutral-100 dark:border-neutral-800 dark:hover:bg-neutral-900"
+                    >
+                      <span>Source code</span>
+                      <ArrowUpRight className="size-3.5 text-muted-foreground" />
+                    </a>
+                  )}
+                </div>
+
+                {icons.length > 0 && (
+                  <ul
+                    aria-label="Technologies"
+                    className="flex flex-wrap items-center gap-2"
+                  >
+                    {icons.map((lang) => (
+                      <LanguageIcon
+                        key={`${project.slug}-${lang.slug}-${lang.name}`}
+                        item={lang}
+                      />
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </li>
   );
 }
 
@@ -451,7 +580,7 @@ export function ProofOfWorkView({
             }
             className="space-y-10"
           >
-            {/* Primary Projects Grid */}
+            {/* Featured Projects Grid */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {mainProjects.map((project, idx) => (
                 <ProjectCard
@@ -463,30 +592,23 @@ export function ProofOfWorkView({
               ))}
             </div>
 
-            {/* Mini / Side Projects Section */}
+            {/* Mini / Side projects collapsible list matching ramx.in/projects */}
             {miniProjects.length > 0 && (
-              <div className="space-y-4 border-t border-dashed border-neutral-300 pt-7 dark:border-neutral-800">
-                <div className="flex items-baseline justify-between gap-3">
-                  <div className="space-y-1">
-                    <p className="font-mono text-[11px] tracking-wider uppercase text-muted-foreground">
-                      Smaller builds
-                    </p>
-                    <h2 className="font-sans text-lg font-semibold leading-[1.2] tracking-tight text-foreground">
-                      Mini / Side Projects
-                    </h2>
-                  </div>
-                </div>
+              <div className="space-y-3 pt-2">
+                <h2 className="font-sans text-xl font-bold leading-[1.2] tracking-tight text-foreground">
+                  Mini / Side projects
+                </h2>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <ul className="border-t border-dashed border-neutral-300 dark:border-neutral-800">
                   {miniProjects.map((project, idx) => (
-                    <ProjectCard
+                    <MiniProjectAccordionRow
                       key={project.slug}
                       project={project}
-                      idx={idx}
+                      defaultOpen={idx === 0}
                       shouldReduceMotion={shouldReduceMotion}
                     />
                   ))}
-                </div>
+                </ul>
               </div>
             )}
           </motion.section>

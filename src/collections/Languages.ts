@@ -1,7 +1,15 @@
 import type { CollectionConfig } from 'payload';
+import {
+  revalidateAfterChange,
+  revalidateAfterDelete,
+} from '@/lib/revalidate-cms';
 
 export const Languages: CollectionConfig = {
   slug: 'languages',
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   labels: {
     singular: 'Language',
     plural: 'Languages',

@@ -40,7 +40,7 @@ export function GET() {
     '## Featured Systems & Projects',
     ...PROJECTS.filter((p) => p.projectKind === 'main').flatMap((p) => [
       `### ${p.title} (${p.year})`,
-      `- URL: ${p.liveUrl}`,
+      `- URL: ${p.liveUrl || p.repoUrl || absoluteUrl(`/work#${p.slug}`)}`,
       `- Role: ${p.role}`,
       `- Category: ${p.category}`,
       `- Stack: ${p.stack.join(', ')}`,

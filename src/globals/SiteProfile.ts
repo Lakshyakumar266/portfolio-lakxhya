@@ -1,7 +1,11 @@
 import type { GlobalConfig } from 'payload';
+import { revalidateGlobalAfterChange } from '@/lib/revalidate-cms';
 
 export const SiteProfile: GlobalConfig = {
   slug: 'site-profile',
+  hooks: {
+    afterChange: [revalidateGlobalAfterChange],
+  },
   access: {
     read: () => true,
   },

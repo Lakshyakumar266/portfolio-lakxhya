@@ -3,9 +3,19 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, BookOpen, Home, Mail } from 'lucide-react';
 import { Dock, DockIcon } from '@/components/magicui/dock';
+import { ArrowLeftIcon } from '@/components/icons/arrow-left-icon';
+import { ArrowRightIcon } from '@/components/icons/arrow-right-icon';
+import { BookIcon } from '@/components/icons/book-icon';
 import { GithubIcon } from '@/components/icons/github-icon';
+import { HomeIcon } from '@/components/icons/home-icon';
+import { LinkedinIcon } from '@/components/icons/linkedin-icon';
+import { MailFilledIcon } from '@/components/icons/mail-filled-icon';
+import { TwitterXIcon } from '@/components/icons/twitter-x-icon';
+import type {
+  AnimatedIconHandle,
+  AnimatedIconProps,
+} from '@/components/icons/types';
 import { ModeToggle } from '@/components/theme-toogle';
 import { PERSON } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -13,38 +23,6 @@ import { cn } from '@/lib/utils';
 export interface DockNavPost {
   slug: string;
   title: string;
-}
-
-function LinkedInMark({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.85}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-      <rect width="4" height="12" x="2" y="9" />
-      <circle cx="4" cy="4" r="2" />
-    </svg>
-  );
-}
-
-function XMark({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
 }
 
 function DockTooltip({ label }: { label: string }) {
@@ -70,6 +48,57 @@ function DockDivider() {
 const ITEM_BTN_CLASS =
   'group/dock-item relative flex size-full items-center justify-center rounded-xl border border-transparent text-muted-foreground transition-colors duration-150 hover:border-neutral-300/80 hover:bg-neutral-100/80 hover:text-foreground dark:hover:border-neutral-800 dark:hover:bg-neutral-900/80';
 
+function DockAnimatedLink({
+  href,
+  external,
+  label,
+  tooltip,
+  Icon,
+}: {
+  href: string;
+  external?: boolean;
+  label: string;
+  tooltip: string;
+  Icon: React.ForwardRefExoticComponent<
+    AnimatedIconProps & React.RefAttributes<AnimatedIconHandle>
+  >;
+}) {
+  const iconRef = React.useRef<AnimatedIconHandle>(null);
+
+  const handleEnter = () => iconRef.current?.startAnimation();
+  const handleLeave = () => iconRef.current?.stopAnimation();
+
+  if (external) {
+    return (
+      <a
+        href={href}
+        target={href.startsWith('mailto:') ? undefined : '_blank'}
+        rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+        aria-label={label}
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
+        className={ITEM_BTN_CLASS}
+      >
+        <DockTooltip label={tooltip} />
+        <Icon ref={iconRef} size={17} strokeWidth={1.85} />
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      aria-label={label}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      className={ITEM_BTN_CLASS}
+    >
+      <DockTooltip label={tooltip} />
+      <Icon ref={iconRef} size={17} strokeWidth={1.85} />
+    </Link>
+  );
+}
+
 export function BlogPostDock({
   prevPost,
   nextPost,
@@ -89,7 +118,7 @@ export function BlogPostDock({
           ? { duration: 0 }
           : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
       }
-      className="fixed bottom-5 left-1/2 z-40 -translate-x-1/2 max-w-[calc(100vw-1rem)]"
+      className="fixed bottom-5 left-1/2 z-40 max-w-[calc(100vw-1rem)] -translate-x-1/2"
     >
       <Dock
         iconSize={36}
@@ -100,21 +129,19 @@ export function BlogPostDock({
         {/* Previous Post Arrow */}
         <DockIcon>
           {prevPost ? (
-            <Link
+            <DockAnimatedLink
               href={`/blog/${prevPost.slug}`}
-              aria-label={`Previous: ${prevPost.title}`}
-              className={ITEM_BTN_CLASS}
-            >
-              <DockTooltip label={`← ${prevPost.title}`} />
-              <ArrowLeft className="size-4" />
-            </Link>
+              label={`Previous: ${prevPost.title}`}
+              tooltip={`← ${prevPost.title}`}
+              Icon={ArrowLeftIcon}
+            />
           ) : (
             <span
               aria-disabled="true"
               className="group/dock-item relative flex size-full cursor-not-allowed items-center justify-center rounded-xl text-muted-foreground/30"
             >
-              <DockTooltip label="Oldest / Start" />
-              <ArrowLeft className="size-4" />
+              <DockTooltip label="Start" />
+              <ArrowLeftIcon size={17} strokeWidth={1.85} />
             </span>
           )}
         </DockIcon>
@@ -123,70 +150,64 @@ export function BlogPostDock({
 
         {/* Home & All Blogs */}
         <DockIcon>
-          <Link href="/" aria-label="Home" className={ITEM_BTN_CLASS}>
-            <DockTooltip label="Home" />
-            <Home className="size-4" />
-          </Link>
+          <DockAnimatedLink
+            href="/"
+            label="Home"
+            tooltip="Home"
+            Icon={HomeIcon}
+          />
         </DockIcon>
 
         <DockIcon>
-          <Link href="/blog" aria-label="All blogs" className={ITEM_BTN_CLASS}>
-            <DockTooltip label="Blogs" />
-            <BookOpen className="size-4" />
-          </Link>
+          <DockAnimatedLink
+            href="/blog"
+            label="All blogs"
+            tooltip="Blogs"
+            Icon={BookIcon}
+          />
         </DockIcon>
 
         <DockDivider />
 
-        {/* Socials: GitHub, LinkedIn, X, Mail */}
+        {/* Socials: GitHub, LinkedIn, X, Mail (all itshover animated icons) */}
         <DockIcon>
-          <a
+          <DockAnimatedLink
             href={PERSON.social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className={ITEM_BTN_CLASS}
-          >
-            <DockTooltip label="GitHub" />
-            <GithubIcon className="size-4" />
-          </a>
+            external
+            label="GitHub"
+            tooltip="GitHub"
+            Icon={GithubIcon}
+          />
         </DockIcon>
 
         <DockIcon>
-          <a
+          <DockAnimatedLink
             href={PERSON.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className={ITEM_BTN_CLASS}
-          >
-            <DockTooltip label="LinkedIn" />
-            <LinkedInMark className="size-4" />
-          </a>
+            external
+            label="LinkedIn"
+            tooltip="LinkedIn"
+            Icon={LinkedinIcon}
+          />
         </DockIcon>
 
         <DockIcon>
-          <a
+          <DockAnimatedLink
             href={PERSON.social.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="X"
-            className={ITEM_BTN_CLASS}
-          >
-            <DockTooltip label="X" />
-            <XMark className="size-3.5" />
-          </a>
+            external
+            label="X"
+            tooltip="X"
+            Icon={TwitterXIcon}
+          />
         </DockIcon>
 
         <DockIcon>
-          <a
+          <DockAnimatedLink
             href="mailto:lakshyakumar0098@gmail.com"
-            aria-label="Email Lakshya"
-            className={ITEM_BTN_CLASS}
-          >
-            <DockTooltip label="Mail" />
-            <Mail className="size-4" />
-          </a>
+            external
+            label="Email Lakshya"
+            tooltip="Mail"
+            Icon={MailFilledIcon}
+          />
         </DockIcon>
 
         <DockDivider />
@@ -209,21 +230,19 @@ export function BlogPostDock({
         {/* Next Post Arrow */}
         <DockIcon>
           {nextPost ? (
-            <Link
+            <DockAnimatedLink
               href={`/blog/${nextPost.slug}`}
-              aria-label={`Next: ${nextPost.title}`}
-              className={ITEM_BTN_CLASS}
-            >
-              <DockTooltip label={`${nextPost.title} →`} />
-              <ArrowRight className="size-4" />
-            </Link>
+              label={`Next: ${nextPost.title}`}
+              tooltip={`${nextPost.title} →`}
+              Icon={ArrowRightIcon}
+            />
           ) : (
             <span
               aria-disabled="true"
               className="group/dock-item relative flex size-full cursor-not-allowed items-center justify-center rounded-xl text-muted-foreground/30"
             >
-              <DockTooltip label="Latest / End" />
-              <ArrowRight className="size-4" />
+              <DockTooltip label="Latest" />
+              <ArrowRightIcon size={17} strokeWidth={1.85} />
             </span>
           )}
         </DockIcon>

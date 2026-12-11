@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { getCmsExperiments } from '@/lib/cms';
 import { buildExperimentalJsonLd, serializeJsonLd } from '@/lib/site';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export default async function ExperimentalPage() {
   const { items: experiments } = await getCmsExperiments();

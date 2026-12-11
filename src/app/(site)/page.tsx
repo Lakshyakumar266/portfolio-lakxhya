@@ -3,7 +3,7 @@ import { QuoteSection } from '@/components/home/quote-section';
 import { getCmsSiteProfile } from '@/lib/cms';
 import { buildHomeJsonLd, serializeJsonLd } from '@/lib/site';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export default async function Home() {
   const profile = await getCmsSiteProfile();

@@ -1,3 +1,5 @@
+import { OrderableListGuard as OrderableListGuard_c57a26233c68ed3131eb90974be3940d } from '@/components/admin/orderable-list-guard';
+import { ProjectsBulkActions as ProjectsBulkActions_588286f9d4857b49fbe60f7408821e8f } from '@/components/admin/projects-bulk-actions';
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc';
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc';
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc';
@@ -25,6 +27,10 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  '@/components/admin/orderable-list-guard#OrderableListGuard':
+    OrderableListGuard_c57a26233c68ed3131eb90974be3940d,
+  '@/components/admin/projects-bulk-actions#ProjectsBulkActions':
+    ProjectsBulkActions_588286f9d4857b49fbe60f7408821e8f,
   '@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell':
     RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   '@payloadcms/richtext-lexical/rsc#RscEntryLexicalField':

@@ -3,7 +3,7 @@ import { BlogDirectoryView } from '@/components/blog/blog-directory-view';
 import { getCmsBlogPosts } from '@/lib/cms';
 import { buildBlogJsonLd, serializeJsonLd } from '@/lib/site';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export default async function BlogPage() {
   const { items: posts } = await getCmsBlogPosts();

@@ -132,7 +132,7 @@ export async function getCmsWorkExperiences(): Promise<{
     const res = await payload.find({
       collection: 'work-experiences',
       where: { published: { equals: true } },
-      sort: 'sortOrder',
+      sort: '_order',
       limit: 50,
     });
     if (!res.docs || res.docs.length === 0) {
@@ -208,7 +208,7 @@ export async function getCmsProjects(): Promise<{
     const res = await payload.find({
       collection: 'projects',
       where: { published: { equals: true } },
-      sort: 'sortOrder',
+      sort: '_order',
       depth: 1,
       limit: 50,
     });
@@ -263,8 +263,8 @@ export async function getCmsProjects(): Promise<{
           category: String(d.category ?? 'Systems & Software'),
           role: String(d.role ?? 'Creator'),
           description: String(d.description ?? ''),
-          thumbnailUrl: String(d.thumbnailUrl ?? ''),
-          liveUrl: String(d.liveUrl ?? ''),
+          thumbnailUrl: d.thumbnailUrl ? String(d.thumbnailUrl) : null,
+          liveUrl: d.liveUrl ? String(d.liveUrl) : null,
           repoUrl: d.repoUrl ? String(d.repoUrl) : null,
           stack:
             stackLabels.length > 0 ? stackLabels : languages.map((l) => l.name),
@@ -291,7 +291,7 @@ export async function getCmsBlogPosts(): Promise<{
     const res = await payload.find({
       collection: 'posts',
       where: { status: { equals: 'published' } },
-      sort: '-publishedAt',
+      sort: '_order',
       limit: 50,
     });
     if (!res.docs || res.docs.length === 0) {
@@ -348,7 +348,7 @@ export async function getCmsExperiments(): Promise<{
     const res = await payload.find({
       collection: 'experiments',
       where: { published: { equals: true } },
-      sort: 'sortOrder',
+      sort: '_order',
       limit: 50,
     });
     if (!res.docs || res.docs.length === 0) {

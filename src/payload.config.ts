@@ -17,12 +17,16 @@ import { seedPayloadCollections } from './lib/seed-payload';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
+const srcDir =
+  path.basename(dirname) === 'src'
+    ? path.resolve(dirname)
+    : path.resolve(dirname, 'src');
 
 export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: {
-      baseDir: path.resolve(dirname),
+      baseDir: srcDir,
     },
   },
   collections: [
@@ -38,7 +42,7 @@ export default buildConfig({
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'fallback-dev-secret-change-in-env',
   typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
+    outputFile: path.resolve(srcDir, 'payload-types.ts'),
   },
   db: postgresAdapter({
     pool: {

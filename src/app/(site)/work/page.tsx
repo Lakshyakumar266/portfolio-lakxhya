@@ -2,7 +2,7 @@ import { ProofOfWorkView } from '@/components/work/proof-of-work-view';
 import { getCmsProjects, getCmsWorkExperiences } from '@/lib/cms';
 import { buildWorkJsonLd, serializeJsonLd } from '@/lib/site';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export default async function WorkPage() {
   const [{ items: experiences }, { items: projects }] = await Promise.all([

@@ -1,16 +1,25 @@
 import type { CollectionConfig } from 'payload';
+import {
+  revalidateAfterChange,
+  revalidateAfterDelete,
+} from '@/lib/revalidate-cms';
 
 export const WorkExperiences: CollectionConfig = {
   slug: 'work-experiences',
+  orderable: true,
+  defaultSort: '_order',
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   admin: {
     useAsTitle: 'company',
-    defaultColumns: [
-      'company',
-      'location',
-      'isCurrent',
-      'published',
-      'sortOrder',
-    ],
+    defaultColumns: ['company', 'location', 'isCurrent', 'published'],
+    components: {
+      beforeListTable: [
+        '@/components/admin/orderable-list-guard#OrderableListGuard',
+      ],
+    },
   },
   access: {
     read: () => true,
@@ -105,11 +114,6 @@ export const WorkExperiences: CollectionConfig = {
           ],
         },
       ],
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      defaultValue: 0,
     },
     {
       name: 'published',

@@ -1,10 +1,25 @@
 import type { CollectionConfig } from 'payload';
+import {
+  revalidateAfterChange,
+  revalidateAfterDelete,
+} from '@/lib/revalidate-cms';
 
 export const Experiments: CollectionConfig = {
   slug: 'experiments',
+  orderable: true,
+  defaultSort: '_order',
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'tagline', 'published', 'sortOrder'],
+    defaultColumns: ['name', 'tagline', 'published'],
+    components: {
+      beforeListTable: [
+        '@/components/admin/orderable-list-guard#OrderableListGuard',
+      ],
+    },
   },
   access: {
     read: () => true,
@@ -46,11 +61,6 @@ export const Experiments: CollectionConfig = {
           required: true,
         },
       ],
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      defaultValue: 0,
     },
     {
       name: 'published',

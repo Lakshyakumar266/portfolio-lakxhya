@@ -1,10 +1,25 @@
 import type { CollectionConfig } from 'payload';
+import {
+  revalidateAfterChange,
+  revalidateAfterDelete,
+} from '@/lib/revalidate-cms';
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
+  orderable: true,
+  defaultSort: '_order',
+  hooks: {
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'status', 'isDummy', 'publishedAt'],
+    defaultColumns: ['title', 'status', 'publishedAt'],
+    components: {
+      beforeListTable: [
+        '@/components/admin/orderable-list-guard#OrderableListGuard',
+      ],
+    },
   },
   access: {
     read: () => true,
@@ -78,11 +93,6 @@ export const Posts: CollectionConfig = {
       type: 'date',
       required: true,
       defaultValue: () => new Date().toISOString(),
-    },
-    {
-      name: 'sortOrder',
-      type: 'number',
-      defaultValue: 0,
     },
   ],
 };

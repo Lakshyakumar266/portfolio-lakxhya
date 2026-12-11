@@ -14,7 +14,7 @@ export function thumbnailAsset(file: string): string {
     process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT ??
     'https://ik.imagekit.io/lksimgshub'
   ).replace(/\/+$/, '');
-  return `${endpoint}/thumbnails/${file}`;
+  return `${endpoint}/thumbnails/${file}?v=2`;
 }
 
 export const PERSON = {
@@ -263,8 +263,8 @@ export interface ProjectEntry {
   category: string;
   role: string;
   description: string;
-  thumbnailUrl: string;
-  liveUrl: string;
+  thumbnailUrl?: string | null;
+  liveUrl?: string | null;
   repoUrl?: string | null;
   stack: string[];
   languages?: LanguageSpec[];
@@ -339,6 +339,36 @@ export const PROJECTS: readonly ProjectEntry[] = [
     featured: true,
   },
   {
+    slug: 'bloodnet',
+    title: 'BloodNet',
+    projectKind: 'main',
+    year: '2026',
+    category: 'Healthcare & Forecasting Infrastructure',
+    role: 'Creator',
+    description:
+      'Predictive emergency blood shortage network using FEFO forecasting, cross-hospital matching, and tool-calling AI.',
+    thumbnailUrl: thumbnailAsset('bloodnet.jpg'),
+    liveUrl: 'https://blood-net-blond.vercel.app',
+    repoUrl: 'https://github.com/Lakshyakumar266/BloodNet',
+    stack: ['TypeScript', 'Next.js', 'React', 'PostgreSQL', 'Tailwind CSS'],
+    featured: true,
+  },
+  {
+    slug: 'flowpilot',
+    title: 'FlowPilot',
+    projectKind: 'main',
+    year: '2026',
+    category: 'Project Workspace & Analytics',
+    role: 'Creator',
+    description:
+      'Lightweight Kanban and project workspace for engineering teams featuring sprint analytics and a crisp soft-brutalist UI.',
+    thumbnailUrl: thumbnailAsset('flowpilot.jpg'),
+    liveUrl: 'https://flowpilot-omega-woad.vercel.app',
+    repoUrl: 'https://github.com/Lakshyakumar266/flowpilot',
+    stack: ['TypeScript', 'React', 'Vite', 'Tailwind CSS'],
+    featured: true,
+  },
+  {
     slug: 'nice-cards',
     title: 'Nice Cards',
     projectKind: 'mini',
@@ -346,11 +376,87 @@ export const PROJECTS: readonly ProjectEntry[] = [
     category: 'PDF Card Studio & Commerce',
     role: 'Developer',
     description:
-      'Built as freelancing work for a client — a custom PDF invitation editor and storefront powered by Next.js, Bun, Slate.js, Clerk, Prisma, and Razorpay.',
-    thumbnailUrl: thumbnailAsset('nice-cards.jpg'),
+      'Built as freelancing work for a client — a custom PDF invitation editor and storefront built with Next.js, Bun, Slate.js, pdf-lib, Clerk, Prisma, and Razorpay.',
+    thumbnailUrl: null,
     liveUrl: 'https://nice-cards-nu.vercel.app',
-    repoUrl: 'https://github.com/Lakshyakumar266/nice-cards',
+    repoUrl: null,
     stack: ['Next.js', 'Bun', 'TypeScript', 'Prisma', 'Clerk', 'Razorpay'],
+    featured: false,
+  },
+  {
+    slug: 'licensetrace',
+    title: 'LicenseTrace',
+    projectKind: 'mini',
+    year: '2026',
+    category: 'Developer Tooling & Audit Skill',
+    role: 'Creator',
+    description:
+      'Read-only, evidence-first OSS license auditing workflow and portable CLI agent skill with 29 automated checks on Bun.',
+    thumbnailUrl: null,
+    liveUrl: null,
+    repoUrl: 'https://github.com/Lakshyakumar266/licensetrace',
+    stack: ['TypeScript', 'Bun'],
+    featured: false,
+  },
+  {
+    slug: 'prompttrap',
+    title: 'PromptTrap',
+    projectKind: 'mini',
+    year: '2026',
+    category: 'AI Security Harness',
+    role: 'Creator',
+    description:
+      'Local-first test harness evaluating whether browser agents follow safety boundaries when pages hide prompt injections.',
+    thumbnailUrl: null,
+    liveUrl: null,
+    repoUrl: 'https://github.com/Lakshyakumar266/promptTrap',
+    stack: ['TypeScript', 'JavaScript'],
+    featured: false,
+  },
+  {
+    slug: 'hackerhouse-builder-card',
+    title: 'Hacker House Builder Card',
+    projectKind: 'mini',
+    year: '2026',
+    category: 'Creative Canvas Tool',
+    role: 'Creator',
+    description:
+      'Interactive 1080×1350 builder badge editor with template presets, live image cropping, and high-DPI PNG pass exports.',
+    thumbnailUrl: null,
+    liveUrl: 'https://hacker-house-builder-card-generator.vercel.app',
+    repoUrl:
+      'https://github.com/Lakshyakumar266/hackerHouse-builder-card-generator',
+    stack: ['TypeScript', 'React', 'Vite', 'Tailwind CSS'],
+    featured: false,
+  },
+  {
+    slug: 'fbx2vrma-converter',
+    title: 'FBX2VRMA Converter',
+    projectKind: 'mini',
+    year: '2026',
+    category: '3D Animation Pipeline',
+    role: 'Creator',
+    description:
+      'Browser conversion pipeline transforming Mixamo / Autodesk FBX motion rigs directly into VRM animation clips.',
+    thumbnailUrl: null,
+    liveUrl: null,
+    repoUrl: 'https://github.com/Lakshyakumar266/fbx2vrma-converter',
+    stack: ['TypeScript', 'Three.js'],
+    featured: false,
+  },
+  {
+    slug: 'podacity',
+    title: 'Podacity',
+    projectKind: 'mini',
+    year: '2021',
+    category: 'Audio Streaming Engine',
+    role: 'Creator',
+    description:
+      'Web-based podcast discovery, metadata indexing, and audio streaming application built on Flask.',
+    thumbnailUrl: null,
+    liveUrl: null,
+    repoUrl: 'https://github.com/Lakshyakumar266/Podacity',
+    stack: ['Python'],
     featured: false,
   },
 ];
@@ -599,7 +705,10 @@ export function buildProjectsItemList(
         '@type': project.repoUrl ? 'SoftwareSourceCode' : 'SoftwareApplication',
         name: project.title,
         description: project.description,
-        url: project.liveUrl,
+        url:
+          project.liveUrl ||
+          project.repoUrl ||
+          absoluteUrl(`/work#${project.slug}`),
         ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
         applicationCategory: project.category,
         programmingLanguage: project.stack,
