@@ -1,3 +1,5 @@
+import { SOUND_ASSETS, type SoundAssetId } from '@/lib/sound-assets';
+
 const DEFAULT_MUSIC_URL = '/audio/shikanoko.mp3';
 
 let audioCtx: AudioContext | null = null;
@@ -11,7 +13,7 @@ interface ActivePlayback {
 
 let activePlayback: ActivePlayback | null = null;
 
-function getAudioContext(): AudioContext | null {
+function getAudioContext(shouldResume = true): AudioContext | null {
   if (typeof window === 'undefined') return null;
   const Ctx =
     window.AudioContext ||
@@ -21,7 +23,7 @@ function getAudioContext(): AudioContext | null {
   if (!audioCtx) {
     audioCtx = new Ctx();
   }
-  if (audioCtx.state === 'suspended') {
+  if (shouldResume && audioCtx.state === 'suspended') {
     void audioCtx.resume();
   }
   return audioCtx;
@@ -203,6 +205,114 @@ export function playAvatarToggleSfx() {
   blipGain.connect(master);
   blip.start(now);
   blip.stop(now + 0.13);
+}
+
+export const ACTIVE_CLICK_SFX: SoundAssetId = 'click-004';
+
+const sfxBufferCache = new Map<SoundAssetId, AudioBuffer>();
+const sfxBufferPromises = new Map<SoundAssetId, Promise<AudioBuffer | null>>();
+
+async function ensureSfxBuffer(
+  ctx: AudioContext,
+  id: SoundAssetId,
+): Promise<AudioBuffer | null> {
+  const cached = sfxBufferCache.get(id);
+  if (cached) return cached;
+
+  const inflight = sfxBufferPromises.get(id);
+  if (inflight) return inflight;
+
+  const promise = (async () => {
+    try {
+      const dataUri = SOUND_ASSETS[id].dataUri;
+      const base64 = dataUri.split(',')[1] ?? '';
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const decoded = await ctx.decodeAudioData(bytes.buffer.slice(0));
+      sfxBufferCache.set(id, decoded);
+      return decoded;
+    } catch {
+      return null;
+    } finally {
+      sfxBufferPromises.delete(id);
+    }
+  })();
+
+  sfxBufferPromises.set(id, promise);
+  return promise;
+}
+
+/**
+ * Pre-decodes one or more sound assets into memory without triggering autoplay.
+ */
+export function preloadSfx(
+  ids: SoundAssetId | SoundAssetId[] = ACTIVE_CLICK_SFX,
+) {
+  const ctx = getAudioContext(false);
+  if (!ctx) return;
+  const list = Array.isArray(ids) ? ids : [ids];
+  for (const id of list) {
+    void ensureSfxBuffer(ctx, id);
+  }
+}
+
+/**
+ * Plays a preloaded sound asset from `SOUND_ASSETS`.
+ */
+export function playSfx(
+  id: SoundAssetId,
+  options: { volume?: number; playbackRate?: number } = {},
+) {
+  const ctx = getAudioContext(true);
+  if (!ctx) return;
+
+  const { volume = 0.35, playbackRate = 1 } = options;
+
+  const trigger = (buffer: AudioBuffer) => {
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    source.playbackRate.value = playbackRate;
+    gain.gain.value = volume;
+    source.connect(gain);
+    gain.connect(ctx.destination);
+    source.start(0);
+  };
+
+  const cached = sfxBufferCache.get(id);
+  if (cached && ctx.state === 'running') {
+    trigger(cached);
+    return;
+  }
+
+  void ensureSfxBuffer(ctx, id).then((buffer) => {
+    if (!buffer) return;
+    if (ctx.state === 'suspended') {
+      void ctx
+        .resume()
+        .then(() => trigger(buffer))
+        .catch(() => {});
+    } else {
+      trigger(buffer);
+    }
+  });
+}
+
+/**
+ * Pre-decodes the active click SFX (`ACTIVE_CLICK_SFX`) on mount.
+ */
+export function preloadClickSfx() {
+  preloadSfx(ACTIVE_CLICK_SFX);
+}
+
+/**
+ * Plays the active mouse-click SFX (`click-004`).
+ */
+export function playClickSfx() {
+  playSfx(ACTIVE_CLICK_SFX, { volume: 0.35 });
 }
 
 /**

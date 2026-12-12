@@ -9,6 +9,7 @@ import { HomeHero } from '@/components/home/hero';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/footer';
 import CatLayer from '@/components/cat-layer';
+import { ClickParticles } from '@/components/click-particles';
 import {
   SITE_URL,
   PERSON,
@@ -187,7 +188,7 @@ export default function SiteLayout({
         <link rel="me" href={PERSON.social.x} />
         <link rel="me" href={PERSON.social.linkedin} />
         <link rel="me" href={PERSON.social.hermesworkspace} />
-
+        {/* Umami Analytics Intregation for user analytics and growth measurement */}
         <script
           defer
           src="https://cloud.umami.is/script.js"
@@ -219,6 +220,7 @@ export default function SiteLayout({
             style={{ userSelect: 'none' }}
           />
           <CatLayer />
+          <ClickParticles />
         </ThemeProvider>
       </body>
     </html>
