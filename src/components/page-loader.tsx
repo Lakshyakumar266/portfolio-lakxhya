@@ -7,14 +7,25 @@ export function PageLoader() {
   const [visible, setVisible] = React.useState(true);
   const videoRef = React.useRef<HTMLVideoElement | null>(null);
 
+  React.useLayoutEffect(() => {
+    if (!visible) return;
+    document.documentElement.dataset.pageLoaderActive = 'true';
+  }, [visible]);
+
   React.useEffect(() => {
     if (!visible) {
       delete document.documentElement.dataset.pageLoading;
       window.dispatchEvent(new Event('page-loader:unlock'));
-      return;
+
+      const fallback = window.setTimeout(() => {
+        delete document.documentElement.dataset.pageLoaderActive;
+        window.dispatchEvent(new Event('page-loader:done'));
+      }, 1200);
+      return () => window.clearTimeout(fallback);
     }
 
     document.documentElement.dataset.pageLoading = 'true';
+    document.documentElement.dataset.pageLoaderActive = 'true';
     window.dispatchEvent(new Event('page-loader:lock'));
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -30,12 +41,19 @@ export function PageLoader() {
   React.useEffect(() => {
     return () => {
       delete document.documentElement.dataset.pageLoading;
+      delete document.documentElement.dataset.pageLoaderActive;
       window.dispatchEvent(new Event('page-loader:unlock'));
+      window.dispatchEvent(new Event('page-loader:done'));
     };
   }, []);
 
   return (
-    <AnimatePresence>
+    <AnimatePresence
+      onExitComplete={() => {
+        delete document.documentElement.dataset.pageLoaderActive;
+        window.dispatchEvent(new Event('page-loader:done'));
+      }}
+    >
       {visible && (
         <motion.div
           key="page-loader"

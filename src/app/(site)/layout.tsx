@@ -8,6 +8,7 @@ import { PageTransition } from '@/components/page-transition';
 import { HomeHero } from '@/components/home/hero';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/footer';
+import CatLayer from '@/components/cat-layer';
 import {
   SITE_URL,
   PERSON,
@@ -204,6 +205,13 @@ export default function SiteLayout({
           <Navbar />
           <PageTransition>{children}</PageTransition>
           <Footer />
+          <div
+            data-site-chrome=""
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[60px] select-none bg-gradient-to-t from-background to-transparent opacity-100 backdrop-blur-[5px] [mask-image:linear-gradient(to_top,black_50%,transparent)] [-webkit-mask-image:linear-gradient(to_top,black_50%,transparent)] dark:[mask-image:linear-gradient(to_top,black_50%,transparent)] dark:[-webkit-mask-image:linear-gradient(to_top,black_50%,transparent)]"
+            style={{ userSelect: 'none' }}
+          />
+          <CatLayer />
         </ThemeProvider>
       </body>
     </html>
