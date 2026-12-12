@@ -47,48 +47,36 @@ function Player() {
   const nextTrack = () => {
     setTrackIndex((i) => (i + 1) % TRACKS.length);
   };
+
   return (
-    <section className="mx-auto max-w-3xl px-4 sm:px-6 pt-6 sm:pt-10 pb-10 sm:pb-12">
-      {/* Cool Section Header */}
-      <div className="mb-4 space-y-1">
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground font-schibsted">
-          On Heavy Rotation
-        </h2>
-        <p className="text-sm text-muted-foreground font-inter max-w-md">
-          The soundscapes and grooves running while brainstorming, building, and
-          crafting software.
-        </p>
+    <div className="mt-7 border-t border-dashed border-border/80 pt-6">
+      <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-6">
+        <VinylPlayer
+          key={currentTrack.audioSrc}
+          title={currentTrack.title}
+          artist={currentTrack.artist}
+          artwork={currentTrack.artwork}
+          audioSrc={currentTrack.audioSrc}
+          originalUrl={currentTrack.originalUrl}
+          visualPosition="right"
+          visualProps={{
+            className: 'mt-4 sm:mt-6 md:mt-0',
+            height: 'clamp(220px, 48vw, 250px)',
+            coverSize: 'clamp(140px, 35vw, 175px)',
+            vinylSize: 'clamp(155px, 39vw, 195px)',
+            vinylPeekOffset: 24,
+            coverPushOffset: 6,
+          }}
+          controlsProps={{
+            className: 'w-full min-w-0 pr-0 md:pr-4',
+          }}
+          hasPrev={trackIndex > 0}
+          hasNext={trackIndex < TRACKS.length - 1}
+          onPrev={prevTrack}
+          onNext={nextTrack}
+        />
       </div>
-      {/* Player Container */}
-      <div className="relative rounded-2xl border border-dashed border-neutral-300 dark:border-neutral-800 bg-olive-100 dark:bg-neutral-900/20 px-3.5 py-3 sm:px-6 sm:py-4 backdrop-blur-sm shadow-sm overflow-hidden">
-        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 md:gap-6 md:grid-cols-[1.1fr_0.9fr]">
-          <VinylPlayer
-            key={currentTrack.audioSrc}
-            title={currentTrack.title}
-            artist={currentTrack.artist}
-            artwork={currentTrack.artwork}
-            audioSrc={currentTrack.audioSrc}
-            originalUrl={currentTrack.originalUrl}
-            visualPosition="right"
-            visualProps={{
-              className: 'mt-4 sm:mt-6 md:mt-0',
-              height: 'clamp(220px, 48vw, 250px)',
-              coverSize: 'clamp(140px, 35vw, 175px)',
-              vinylSize: 'clamp(155px, 39vw, 195px)',
-              vinylPeekOffset: 24,
-              coverPushOffset: 6,
-            }}
-            controlsProps={{
-              className: 'pr-0 md:pr-4 w-full',
-            }}
-            hasPrev={trackIndex > 0}
-            hasNext={trackIndex < TRACKS.length - 1}
-            onPrev={prevTrack}
-            onNext={nextTrack}
-          />
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }
 

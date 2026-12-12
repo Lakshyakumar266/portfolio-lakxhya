@@ -187,6 +187,13 @@ export default function SiteLayout({
         <link rel="me" href={PERSON.social.x} />
         <link rel="me" href={PERSON.social.linkedin} />
         <link rel="me" href={PERSON.social.hermesworkspace} />
+
+        <script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="a6de7866-4639-4911-8046-5aad9cf0bae9"
+        ></script>
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(rootJsonLd) }}
@@ -208,7 +215,7 @@ export default function SiteLayout({
           <div
             data-site-chrome=""
             aria-hidden="true"
-            className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-[60px] select-none bg-gradient-to-t from-background to-transparent opacity-100 backdrop-blur-[5px] [mask-image:linear-gradient(to_top,black_50%,transparent)] [-webkit-mask-image:linear-gradient(to_top,black_50%,transparent)] dark:[mask-image:linear-gradient(to_top,black_50%,transparent)] dark:[-webkit-mask-image:linear-gradient(to_top,black_50%,transparent)]"
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-10 h-15 select-none bg-linear-to-t from-background to-transparent opacity-100 backdrop-blur-[5px] mask-[linear-gradient(to_top,black_50%,transparent)] [-webkit-mask-image:linear-gradient(to_top,black_50%,transparent)] dark:mask-[linear-gradient(to_top,black_50%,transparent)] dark:[-webkit-mask-image:linear-gradient(to_top,black_50%,transparent)]"
             style={{ userSelect: 'none' }}
           />
           <CatLayer />

@@ -133,10 +133,13 @@ export function PlayerControls({
   // ----- Render ---------------------------------------------------------
   return (
     <div
-      className={`flex flex-col justify-center text-foreground ${className}`}
+      className={cn(
+        'flex min-w-0 flex-col justify-center text-foreground',
+        className,
+      )}
     >
       {/* Track info */}
-      <div className="mb-2.5 sm:mb-3 flex flex-col items-center sm:items-start text-center sm:text-left">
+      <div className="mb-2.5 flex min-w-0 flex-col items-center text-center sm:mb-3 sm:items-start sm:text-left">
         <p className="mb-0.5 text-[11px] font-semibold font-geist uppercase tracking-[0.22em] text-muted-foreground">
           {nowPlayingLabel}
         </p>
@@ -249,7 +252,7 @@ export function PlayerControls({
         <button
           type="button"
           onClick={onMuteToggle}
-          className="hidden sm:inline-flex"
+          className="hidden cursor-pointer rounded-full p-2 text-muted-foreground transition-all hover:bg-neutral-200/70 hover:text-foreground active:scale-95 sm:inline-flex dark:hover:bg-neutral-800/80"
           aria-label={isMuted ? 'Unmute' : 'Mute'}
         >
           {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}

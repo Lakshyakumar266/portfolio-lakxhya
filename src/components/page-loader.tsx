@@ -61,7 +61,7 @@ export function PageLoader() {
           initial={false}
           exit={{ y: '-100%' }}
           transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-background overscroll-none touch-none"
+          className="fixed inset-0 z-[2147483647] flex items-center justify-center bg-background overscroll-none touch-none"
         >
           <video
             ref={videoRef}

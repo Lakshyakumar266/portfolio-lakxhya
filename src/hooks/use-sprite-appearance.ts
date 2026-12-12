@@ -18,7 +18,7 @@ export function useSpriteAppearance(
   useEffect(() => {
     const el = elRef.current;
     if (!el || !source) return;
-    const filter = hueRotate ? `hue-rotate(${hueRotate}deg)` : 'blur(0px)';
+    const filter = hueRotate ? `hue-rotate(${hueRotate}deg)` : 'none';
     const last = previous.current;
     if (last?.el === el && last.source === source && last.filter === filter)
       return;
@@ -28,18 +28,6 @@ export function useSpriteAppearance(
     el.style.backgroundImage = `url(${JSON.stringify(source)})`;
     el.style.filter = filter;
     previous.current = { el, source, filter };
-
-    if (
-      last?.el === el &&
-      last.source !== source &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      typeof el.animate === 'function'
-    ) {
-      transition.current = el.animate(
-        [{ filter: `${filter} blur(2px)` }, { filter: `${filter} blur(0px)` }],
-        { duration: 220, easing: 'ease-out' },
-      );
-    }
   });
 
   useEffect(() => () => transition.current?.cancel(), []);

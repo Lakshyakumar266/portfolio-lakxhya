@@ -101,8 +101,8 @@ export function refreshZones(deps: CatAnimationDeps): boolean {
     window.innerHeight,
     radius,
   );
-  deps.el.style.visibility = safe ? '' : 'hidden';
-  deps.bubbleEl.style.visibility = safe ? '' : 'hidden';
+  deps.el.style.visibility = '';
+  deps.bubbleEl.style.visibility = '';
   if (!safe) {
     s.nekoVelX = 0;
     s.nekoVelY = 0;

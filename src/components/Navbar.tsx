@@ -7,13 +7,25 @@ import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import { ChevronDown, FileText, FlaskConical, RefreshCw } from 'lucide-react';
+import {
+  ChevronDown,
+  FileText,
+  FlaskConical,
+  RefreshCw,
+  Star,
+} from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
 } from '@/components/ui/dropdown-menu';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { BlurTextCycle } from '@/components/ui/blur-text-cycle';
 import { playAvatarToggleSfx } from '@/lib/theme-sound';
 
@@ -270,10 +282,37 @@ export default function Navbar() {
                 </Link>
               )}
 
-              <ModeToggle
-                className="size-8 shrink-0 rounded-lg hover:bg-foreground/5 sm:size-9"
-                iconClassName="size-4"
-              />
+              <div className="flex shrink-0 items-center gap-1">
+                <TooltipProvider delay={100}>
+                  <Tooltip>
+                    <TooltipTrigger
+                      render={
+                        <a
+                          href="https://github.com/Lakshyakumar266/portfolio-lakxhya"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Star this portfolio on GitHub"
+                          className="hidden size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-[color,background-color,transform] duration-150 hover:bg-foreground/5 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95 sm:inline-flex"
+                        />
+                      }
+                    >
+                      <Star className="size-4" strokeWidth={1.85} />
+                    </TooltipTrigger>
+                    <TooltipContent
+                      side="top"
+                      sideOffset={6}
+                      className="rounded-md border border-border/80 bg-popover/95 px-2.5 py-1 font-sans text-xs font-medium text-popover-foreground shadow-md backdrop-blur-md [&>div]:hidden"
+                    >
+                      star this portfolio
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+
+                <ModeToggle
+                  className="size-8 shrink-0 rounded-lg hover:bg-foreground/5 sm:size-9"
+                  iconClassName="size-4"
+                />
+              </div>
             </div>
 
             <div className="min-h-6 min-w-0">

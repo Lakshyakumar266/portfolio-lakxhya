@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import dynamic from 'next/dynamic';
+import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
 import {
   getSkinSource,
@@ -82,6 +83,7 @@ function getPageLoaderServerSnapshot(): boolean {
 }
 
 export default function CatLayer() {
+  const pathname = usePathname();
   const selectedId = React.useSyncExternalStore(
     subscribeCompanion,
     getCompanionSnapshot,
@@ -97,7 +99,7 @@ export default function CatLayer() {
     Record<string, string>
   >({});
 
-  // Ensure a stale `oneko:hidden` or corrupted position in localStorage never disables the companion.
+  // Keep Oneko visible and clamped inside the viewport across route changes and resizes.
   React.useEffect(() => {
     setCatsHidden(false);
     try {
@@ -112,7 +114,13 @@ export default function CatLayer() {
         // Ignore storage access errors.
       }
     }
-  }, []);
+    const el = document.querySelector<HTMLElement>('[data-oneko-cat]');
+    if (el) {
+      el.style.visibility = 'visible';
+      el.style.opacity = '1';
+      el.style.display = 'block';
+    }
+  }, [pathname]);
 
   // Load preview sprite sheets asynchronously when the picker opens.
   React.useEffect(() => {
@@ -225,18 +233,41 @@ export default function CatLayer() {
 
   const selectedOption =
     COMPANION_OPTIONS.find((o) => o.id === selectedId) ?? COMPANION_OPTIONS[0];
+  const activeSpriteUrl =
+    selectedOption.kind === 'custom'
+      ? selectedOption.spriteSrc
+      : (getSkinSource(selectedOption.skin) ??
+        loadedSheets[selectedOption.id] ??
+        getSkinSource('classic'));
+
+  // Preload active non-classic skin immediately on mount/selection so the sprite is never blank.
+  React.useEffect(() => {
+    if (selectedOption.kind !== 'skin') return;
+    if (getSkinSource(selectedOption.skin)) return;
+    let active = true;
+    void loadSkinSource(selectedOption.skin).then(
+      (url) => {
+        if (!active) return;
+        setLoadedSheets((prev) =>
+          prev[selectedOption.id] === url
+            ? prev
+            : { ...prev, [selectedOption.id]: url },
+        );
+      },
+      () => {},
+    );
+    return () => {
+      active = false;
+    };
+  }, [selectedOption]);
 
   return (
     <>
       <Oneko
         skin={selectedOption.kind === 'skin' ? selectedOption.skin : 'classic'}
-        spriteSrc={
-          selectedOption.kind === 'custom'
-            ? selectedOption.spriteSrc
-            : undefined
-        }
+        spriteSrc={activeSpriteUrl}
         scale={selectedOption.id === 'baka' ? 1.35 : 1}
-        zIndex={9000}
+        zIndex={2147483646}
         followCursor={!isLoaderVisible}
         reducedMotion="rest"
         bubbleText="purr patrol"

@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { LinkPreview } from '@/components/ui/link-preview';
 import { DEFAULT_LONG_BIO, DEFAULT_SHORT_BIO_POINTS } from '@/lib/site';
+import Player from './Player';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -53,24 +54,28 @@ export function About({
       whileInView={{ opacity: 1, transform: 'translateY(0px)' }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, ease: EASE_OUT }}
-      className="mx-auto w-full max-w-3xl px-4 pt-6 pb-8 sm:px-6 sm:pt-10 sm:pb-12"
+      className="mx-auto w-full max-w-3xl px-3 pt-6 pb-8 sm:px-6 sm:pt-10 sm:pb-12"
     >
-      {/* Header row with default / long toggle */}
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1">
+      {/* Header row aligned with Navbar & Hero */}
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0 space-y-1">
           <h2
             id="about-heading"
             className="font-sans text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
           >
             About
           </h2>
-          <p className="font-sans text-sm text-muted-foreground">{subtitle}</p>
+          {subtitle && (
+            <p className="font-sans text-sm text-muted-foreground">
+              {subtitle}
+            </p>
+          )}
         </div>
 
         <div
           role="tablist"
           aria-label="Bio length"
-          className="inline-flex items-center gap-1 rounded-lg border border-dashed border-neutral-300 bg-neutral-100/60 p-0.5 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-900/40"
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border/80 bg-muted/45 p-0.5 font-mono text-xs"
         >
           {(['default', 'long'] as const).map((tab) => {
             const active = mode === tab;
@@ -82,7 +87,7 @@ export function About({
                 aria-selected={active}
                 onClick={() => setMode(tab)}
                 className={cn(
-                  'relative cursor-pointer rounded-md px-2.5 py-1 capitalize select-none [-webkit-tap-highlight-color:transparent]',
+                  'relative cursor-pointer rounded-[6px] px-2.5 py-1 capitalize select-none [-webkit-tap-highlight-color:transparent]',
                   'transition-[color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.97]',
                   active
                     ? 'font-medium text-foreground'
@@ -93,7 +98,7 @@ export function About({
                   <motion.span
                     layoutId="about-bio-tab"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-md bg-background shadow-xs ring-1 ring-border/70"
+                    className="absolute inset-0 rounded-[6px] bg-background shadow-xs ring-1 ring-border/70"
                   />
                 )}
                 <span className="relative z-10">{tab}</span>
@@ -103,8 +108,8 @@ export function About({
         </div>
       </div>
 
-      {/* Editorial bio surface */}
-      <div className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-100/40 px-5 py-6 backdrop-blur-sm sm:px-7 sm:py-7 dark:border-neutral-800 dark:bg-neutral-900/20">
+      {/* Seamless fused bio & vinyl player */}
+      <div className="min-w-0">
         <AnimatePresence mode="wait" initial={false}>
           {mode === 'long' ? (
             <motion.div
@@ -332,16 +337,19 @@ export function About({
         </AnimatePresence>
 
         {/* Grounded highlights strip */}
-        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-dashed border-neutral-300 pt-4 dark:border-neutral-800">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           {highlights.map((item) => (
             <span
               key={item}
-              className="rounded-md border border-border/70 bg-background/70 px-2.5 py-1 font-mono text-[11.5px] text-muted-foreground"
+              className="rounded-md border border-border/70 bg-muted/40 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
             >
               {item}
             </span>
           ))}
         </div>
+
+        {/* Fused Original Vinyl Player */}
+        <Player />
       </div>
     </motion.section>
   );

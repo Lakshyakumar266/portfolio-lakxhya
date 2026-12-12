@@ -75,6 +75,7 @@ export type VinylPlayerProps = {
       PlayerControlsProps,
       | 'title'
       | 'artist'
+      | 'originalUrl'
       | 'isPlaying'
       | 'currentTime'
       | 'duration'
