@@ -269,12 +269,14 @@ export default function CatLayer() {
         scale={selectedOption.id === 'baka' ? 1.35 : 1}
         zIndex={2147483646}
         followCursor={!isLoaderVisible}
+        followDistance={64}
         reducedMotion="rest"
         bubbleText="purr patrol"
         bubbleEnabled={false}
         perchOnHover
         pettable
         grabbable
+        napWhileTyping
       />
 
       {pickerOpen && (
