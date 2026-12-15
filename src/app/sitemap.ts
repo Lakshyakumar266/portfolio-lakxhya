@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getCmsBlogPosts } from '@/lib/cms';
-import { absoluteUrl, PERSON } from '@/lib/site';
+import { absoluteUrl, PERSON, resolvePostOgImage } from '@/lib/site';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date('2026-12-12T00:00:00.000Z');
@@ -69,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: post.publishedAt ? new Date(post.publishedAt) : lastModified,
     changeFrequency: 'monthly',
     priority: 0.75,
-    ...(post.thumbnailUrl ? { images: [post.thumbnailUrl] } : {}),
+    images: [resolvePostOgImage(post.thumbnailUrl)],
   }));
 
   return [...staticRoutes, ...blogRoutes];

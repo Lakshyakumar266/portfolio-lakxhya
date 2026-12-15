@@ -9,6 +9,12 @@ export function absoluteUrl(path = '/'): string {
   return normalized === '/' ? SITE_URL : `${SITE_URL}${normalized}`;
 }
 
+export function resolvePostOgImage(thumbnailUrl?: string | null): string {
+  const trimmed = thumbnailUrl?.trim();
+  if (!trimmed) return absoluteUrl('/og-image.png');
+  return /^https?:\/\//i.test(trimmed) ? trimmed : absoluteUrl(trimmed);
+}
+
 export function thumbnailAsset(file: string): string {
   const endpoint = (
     process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT ??
@@ -818,7 +824,7 @@ export function buildBlogJsonLd(
             datePublished: post.publishedAt,
             dateModified: post.publishedAt,
             description: post.excerpt,
-            image: post.thumbnailUrl,
+            image: resolvePostOgImage(post.thumbnailUrl),
             url: absoluteUrl(`/blog/${post.slug}`),
             author: { '@id': `${SITE_URL}/#person` },
           })),
@@ -841,7 +847,7 @@ export function buildBlogPostJsonLd(post: BlogPostEntry) {
         '@id': `${absoluteUrl(`/blog/${post.slug}`)}#article`,
         headline: post.title,
         description: post.excerpt,
-        image: post.thumbnailUrl,
+        image: resolvePostOgImage(post.thumbnailUrl),
         datePublished: post.publishedAt,
         dateModified: post.publishedAt,
         url: absoluteUrl(`/blog/${post.slug}`),

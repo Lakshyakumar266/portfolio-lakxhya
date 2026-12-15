@@ -11,6 +11,7 @@ import {
   PERSON,
   absoluteUrl,
   buildBlogPostJsonLd,
+  resolvePostOgImage,
   serializeJsonLd,
   truncateMeta,
 } from '@/lib/site';
@@ -37,13 +38,8 @@ export async function generateMetadata({
   const fullSocialTitle = truncateMeta(`${post.title} | ${PERSON.name}`, 60);
   const metaDescription = truncateMeta(post.excerpt, 155);
   const socialDescription = truncateMeta(post.excerpt, 125);
-  const resolvedImage = post.thumbnailUrl
-    ? post.thumbnailUrl.startsWith('http')
-      ? post.thumbnailUrl
-      : absoluteUrl(post.thumbnailUrl)
-    : null;
-  const ogImageUrl = resolvedImage ?? absoluteUrl('/og-image.png');
-  const twitterImageUrl = resolvedImage ?? absoluteUrl('/og-image.png');
+  const hasThumbnail = Boolean(post.thumbnailUrl?.trim());
+  const socialImageUrl = resolvePostOgImage(post.thumbnailUrl);
 
   return {
     title: metaTitle,
@@ -60,19 +56,24 @@ export async function generateMetadata({
       authors: [PERSON.name],
       tags: post.tags,
       images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
+        hasThumbnail
+          ? {
+              url: socialImageUrl,
+              alt: post.title,
+            }
+          : {
+              url: socialImageUrl,
+              width: 1200,
+              height: 630,
+              alt: post.title,
+            },
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullSocialTitle,
       description: socialDescription,
-      images: [twitterImageUrl],
+      images: [socialImageUrl],
     },
   };
 }
