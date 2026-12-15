@@ -1,9 +1,9 @@
 import { buildPageMetadata } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
-  title: 'Experimental — Prototypes, Voice AI & Spatial Web',
+  title: 'Experimental — Prototypes & Voice AI',
   description:
-    "Browse Lakshya Kumar's experimental prototypes: AiAkari 3D VRM voice companion, openGatherTown spatial rooms, Podacity, BloodNet, and Pixal3D.",
+    'Experimental prototypes by Lakshya Kumar: AiAkari 3D VRM voice companion, openGatherTown spatial rooms & builds.',
   path: '/experimental',
   keywords: [
     'Lakshya Kumar experiments',

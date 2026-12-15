@@ -1,9 +1,9 @@
 import { buildPageMetadata } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
-  title: 'Proof of Work — Systems, WebRTC & AI Projects',
+  title: 'Proof of Work — Systems & AI Projects',
   description:
-    "Explore Lakshya Kumar's production engineering work: HermesWorkspace WebRTC + mediasoup SFU platform, AiAkari 3D VRM AI companion, and HabitRace.",
+    'Production work by Lakshya Kumar: HermesWorkspace WebRTC SFU platform, AiAkari 3D VRM AI companion & HabitRace.',
   path: '/work',
   keywords: [
     'Lakshya Kumar',

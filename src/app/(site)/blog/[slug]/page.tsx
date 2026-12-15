@@ -12,6 +12,7 @@ import {
   absoluteUrl,
   buildBlogPostJsonLd,
   serializeJsonLd,
+  truncateMeta,
 } from '@/lib/site';
 
 export const revalidate = 3600;
@@ -32,27 +33,46 @@ export async function generateMetadata({
     };
   }
 
+  const metaTitle = truncateMeta(post.title, 44);
+  const fullSocialTitle = truncateMeta(`${post.title} | ${PERSON.name}`, 60);
+  const metaDescription = truncateMeta(post.excerpt, 155);
+  const socialDescription = truncateMeta(post.excerpt, 125);
+  const resolvedImage = post.thumbnailUrl
+    ? post.thumbnailUrl.startsWith('http')
+      ? post.thumbnailUrl
+      : absoluteUrl(post.thumbnailUrl)
+    : null;
+  const ogImageUrl = resolvedImage ?? absoluteUrl('/opengraph-image');
+  const twitterImageUrl = resolvedImage ?? absoluteUrl('/twitter-image');
+
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: metaTitle,
+    description: metaDescription,
     alternates: {
       canonical: `/blog/${post.slug}`,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: fullSocialTitle,
+      description: socialDescription,
       url: absoluteUrl(`/blog/${post.slug}`),
       type: 'article',
       publishedTime: post.publishedAt,
       authors: [PERSON.name],
       tags: post.tags,
-      images: post.thumbnailUrl ? [{ url: post.thumbnailUrl }] : undefined,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: post.title,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt,
-      images: post.thumbnailUrl ? [post.thumbnailUrl] : undefined,
+      title: fullSocialTitle,
+      description: socialDescription,
+      images: [twitterImageUrl],
     },
   };
 }

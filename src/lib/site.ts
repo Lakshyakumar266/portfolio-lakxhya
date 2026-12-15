@@ -34,6 +34,8 @@ export const PERSON = {
   jobTitle: 'System Architect, Full-Stack Developer & Co-Founder / CTO',
   headline:
     'System Architect, Full-Stack Developer & Real-Time AI Infrastructure Engineer',
+  seoDescription:
+    'Lakshya Kumar is a System Architect & CTO at HermesWorkspace, building TypeScript microservices, WebRTC SFUs & AI apps.',
   shortBio:
     'Lakshya Kumar is a System Architect, Full-Stack Developer, and Co-Founder & CTO at HermesWorkspace based in Ranchi, India — building TypeScript & Fastify microservices, classroom-scale WebRTC (mediasoup SFU), distributed systems, Redis infrastructure, and AI-powered applications.',
   location: {
@@ -586,6 +588,15 @@ export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
+export function truncateMeta(text: string, maxLength: number): string {
+  const normalized = text.trim().replace(/\s+/g, ' ');
+  if (normalized.length <= maxLength) return normalized;
+  const slice = normalized.slice(0, Math.max(0, maxLength - 1));
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace > maxLength * 0.6 ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[.,;:!?-]+$/, '')}…`;
+}
+
 export function buildPageMetadata({
   title,
   description,
@@ -601,15 +612,18 @@ export function buildPageMetadata({
 }): Metadata {
   const fullTitle = `${title} | ${PERSON.name}`;
   const ogImage = absoluteUrl('/opengraph-image');
+  const twitterImage = absoluteUrl('/twitter-image');
+  const metaDescription = truncateMeta(description, 155);
+  const socialDescription = truncateMeta(description, 125);
 
   return {
     title,
-    description,
+    description: metaDescription,
     keywords,
     alternates: { canonical: path },
     openGraph: {
       title: fullTitle,
-      description,
+      description: socialDescription,
       url: path,
       siteName: PERSON.name,
       locale: 'en_US',
@@ -626,10 +640,10 @@ export function buildPageMetadata({
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
-      description,
+      description: socialDescription,
       creator: '@lakshyakumar266',
       site: '@lakshyakumar266',
-      images: [ogImage],
+      images: [twitterImage],
     },
   };
 }

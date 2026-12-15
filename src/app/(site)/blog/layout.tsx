@@ -3,7 +3,7 @@ import { buildPageMetadata } from '@/lib/site';
 export const metadata = buildPageMetadata({
   title: 'Blog & Engineering Notes',
   description:
-    'Technical writing and architecture notes by Lakshya Kumar on classroom-scale WebRTC mediasoup SFUs, TypeScript Fastify microservices, Redis, and real-time voice AI.',
+    'Engineering notes by Lakshya Kumar on WebRTC mediasoup SFUs, Fastify microservices, Redis pub/sub, and voice AI.',
   path: '/blog',
   keywords: [
     'Lakshya Kumar',

@@ -1,9 +1,9 @@
 import { buildPageMetadata } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
-  title: 'Resume — System Architect, Full-Stack Developer & CTO',
+  title: 'Resume — System Architect & CTO',
   description:
-    "View and download Lakshya Kumar's resume — System Architect, Full-Stack Developer, and Co-Founder & CTO at HermesWorkspace.",
+    'View and download the resume of Lakshya Kumar — System Architect, Full-Stack Developer, and CTO at HermesWorkspace.',
   path: '/resume',
   type: 'profile',
   keywords: [
