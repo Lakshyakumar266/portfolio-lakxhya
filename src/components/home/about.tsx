@@ -75,7 +75,7 @@ export function About({
         <div
           role="tablist"
           aria-label="Bio length"
-          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border/80 bg-muted/45 p-0.5 font-mono text-xs"
+          className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-lg border border-border/80 bg-muted/45 p-0.5 font-mono text-xs"
         >
           {(['default', 'long'] as const).map((tab) => {
             const active = mode === tab;
@@ -268,11 +268,13 @@ export function About({
                   <li key={idx} className="flex gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="font-mono text-foreground/50"
+                      className="shrink-0 font-mono text-foreground/50"
                     >
                       •
                     </span>
-                    <span className="text-pretty">{text}</span>
+                    <span className="min-w-0 text-pretty wrap-anywhere">
+                      {text}
+                    </span>
                   </li>
                 ))
               ) : (
@@ -280,11 +282,11 @@ export function About({
                   <li className="flex gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="font-mono text-foreground/50"
+                      className="shrink-0 font-mono text-foreground/50"
                     >
                       •
                     </span>
-                    <span>
+                    <span className="min-w-0 wrap-anywhere">
                       <strong className="font-semibold text-foreground">
                         Co-Founder &amp; CTO at HermesWorkspace
                       </strong>{' '}
@@ -295,11 +297,11 @@ export function About({
                   <li className="flex gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="font-mono text-foreground/50"
+                      className="shrink-0 font-mono text-foreground/50"
                     >
                       •
                     </span>
-                    <span>
+                    <span className="min-w-0 wrap-anywhere">
                       Self-taught full-stack systems builder from Ranchi, India
                       — shipping end-to-end across TypeScript, React, Bun,
                       Python, and DevOps.
@@ -308,11 +310,11 @@ export function About({
                   <li className="flex gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="font-mono text-foreground/50"
+                      className="shrink-0 font-mono text-foreground/50"
                     >
                       •
                     </span>
-                    <span>
+                    <span className="min-w-0 wrap-anywhere">
                       Always building — find recent builds in{' '}
                       <Link
                         href="/work"

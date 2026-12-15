@@ -289,7 +289,7 @@ export default function CatLayer() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-[214px] rounded-xl border border-neutral-200/90 bg-background/95 px-4 pt-5 pb-4 shadow-2xl backdrop-blur-md dark:border-neutral-800 dark:bg-[#111113]/95"
+            className="relative w-full max-w-53.5 rounded-xl border border-neutral-200/90 bg-background/95 px-4 pt-5 pb-4 shadow-2xl backdrop-blur-md dark:border-neutral-800 dark:bg-[#111113]/95"
           >
             <button
               type="button"
@@ -327,7 +327,7 @@ export default function CatLayer() {
                       'group relative flex aspect-square cursor-pointer items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       isSelected
                         ? 'border-neutral-400 bg-neutral-100 dark:border-neutral-600 dark:bg-white/10'
-                        : 'border-transparent bg-neutral-100/50 hover:border-neutral-300 hover:bg-neutral-100 dark:bg-white/[0.03] dark:hover:border-neutral-800 dark:hover:bg-white/[0.07]',
+                        : 'border-transparent bg-neutral-100/50 hover:border-neutral-300 hover:bg-neutral-100 dark:bg-white/3 dark:hover:border-neutral-800 dark:hover:bg-white/[0.07]',
                     )}
                   >
                     <span

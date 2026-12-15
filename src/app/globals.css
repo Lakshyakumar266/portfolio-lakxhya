@@ -215,6 +215,16 @@ html {
   scroll-behavior: auto;
 }
 
+html[data-theme-transitioning='true'] {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+html[data-theme-transitioning='true'][data-theme-scroll-gutter='true'] {
+  scrollbar-gutter: stable;
+}
+
 /* Custom sleek 6px pill scrollbar (matches dark/light background track) */
 ::-webkit-scrollbar {
   width: 6px;

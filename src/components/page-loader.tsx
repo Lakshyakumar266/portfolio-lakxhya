@@ -65,12 +65,14 @@ export function PageLoader() {
         >
           <video
             ref={videoRef}
+            width={256}
+            height={192}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
-            className="w-64"
+            className="aspect-4/3 w-64"
           >
             <source src="/loader.mp4" type="video/mp4" />
           </video>

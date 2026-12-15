@@ -36,7 +36,7 @@ function DockTooltip({
     <span
       role="tooltip"
       className={cn(
-        'pointer-events-none absolute -top-9 max-w-[min(200px,calc(100vw-2rem))] truncate whitespace-nowrap rounded-md border border-dashed border-neutral-300 bg-background/95 px-2 py-0.5 font-mono text-[10.5px] leading-normal text-foreground opacity-0 shadow-sm backdrop-blur-sm transition-opacity duration-150 [@media(hover:hover)]:group-hover/dock-item:opacity-100 group-focus-visible/dock-item:opacity-100 group-has-[:focus-visible]/dock-item:opacity-100 dark:border-neutral-700 dark:bg-neutral-900/95',
+        'pointer-events-none invisible absolute -top-9 max-w-[min(200px,calc(100vw-2rem))] truncate whitespace-nowrap rounded-md border border-dashed border-neutral-300 bg-background/95 px-2 py-0.5 font-mono text-[10.5px] leading-normal text-foreground opacity-0 shadow-sm backdrop-blur-sm transition-[opacity,visibility] duration-150 [@media(hover:hover)]:group-hover/dock-item:visible [@media(hover:hover)]:group-hover/dock-item:opacity-100 group-focus-visible/dock-item:visible group-focus-visible/dock-item:opacity-100 group-has-[:focus-visible]/dock-item:visible group-has-[:focus-visible]/dock-item:opacity-100 dark:border-neutral-700 dark:bg-neutral-900/95',
         align === 'start' && 'start-0',
         align === 'end' && 'end-0',
         align === 'center' && 'left-1/2 -translate-x-1/2',

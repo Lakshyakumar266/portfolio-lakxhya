@@ -240,7 +240,7 @@ export default function Navbar() {
                 toggleAvatar();
               }}
               aria-label="Switch profile image"
-              className="absolute top-1.5 right-1.5 z-20 cursor-pointer rounded-full border border-border/80 bg-background/85 p-1 text-muted-foreground opacity-0 shadow-sm backdrop-blur-sm transition-[color,opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 hover:scale-110 hover:text-foreground focus-visible:opacity-100 active:scale-95"
+              className="absolute top-1.5 right-1.5 z-20 inline-flex size-6 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/85 text-muted-foreground opacity-0 shadow-sm backdrop-blur-sm transition-[color,opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:opacity-100 hover:scale-110 hover:text-foreground focus-visible:opacity-100 active:scale-95"
             >
               <RefreshCw size={10} strokeWidth={2} />
             </button>
@@ -250,11 +250,11 @@ export default function Navbar() {
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <div className="flex items-center justify-between gap-2">
               {pathname === '/' ? (
-                <h1 className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] text-foreground">
+                <h1 className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] wrap-anywhere text-foreground">
                   <span className="text-[22px] sm:text-[28px]">
                     Lakshya Kumar{' '}
                   </span>
-                  <span className="inline-flex items-baseline gap-1.5 font-normal">
+                  <span className="inline-flex max-w-full flex-wrap items-baseline gap-1.5 font-normal">
                     <span className="font-sans text-xs font-medium text-muted-foreground sm:text-sm">
                       aka
                     </span>
@@ -266,12 +266,12 @@ export default function Navbar() {
               ) : (
                 <Link
                   href="/"
-                  className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] text-foreground hover:opacity-90 transition-opacity"
+                  className="min-w-0 font-sans leading-[1.15] font-bold tracking-[-0.02em] wrap-anywhere text-foreground hover:opacity-90 transition-opacity"
                 >
                   <span className="text-[22px] sm:text-[28px]">
                     Lakshya Kumar{' '}
                   </span>
-                  <span className="inline-flex items-baseline gap-1.5 font-normal">
+                  <span className="inline-flex max-w-full flex-wrap items-baseline gap-1.5 font-normal">
                     <span className="font-sans text-xs font-medium text-muted-foreground sm:text-sm">
                       aka
                     </span>
@@ -333,7 +333,7 @@ export default function Navbar() {
           className="flex flex-nowrap items-center justify-between gap-1.5 sm:gap-3"
           aria-label="Main navigation"
         >
-          <div className="flex min-w-0 flex-nowrap items-center gap-0.5 sm:gap-1">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-0.5 gap-y-1 sm:gap-x-1">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href;
               return (

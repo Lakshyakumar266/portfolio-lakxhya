@@ -1,7 +1,24 @@
 'use client';
 
 import { PDFViewer } from '@/components/extend/pdf-viewer';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
+
+function useMediaMatch(query: string): boolean {
+  const subscribe = useCallback(
+    (onStoreChange: () => void) => {
+      const mediaQuery = window.matchMedia(query);
+      mediaQuery.addEventListener('change', onStoreChange);
+      return () => mediaQuery.removeEventListener('change', onStoreChange);
+    },
+    [query],
+  );
+
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+}
 
 export function ResumePdfViewer({
   src,
@@ -10,7 +27,8 @@ export function ResumePdfViewer({
   src: string;
   fileName?: string;
 }) {
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useMediaMatch('(max-width: 639px)');
+  const isCompact = useMediaMatch('(max-width: 767px)');
 
   const resolveScrollAreaViewport = useCallback((container: HTMLDivElement) => {
     const viewport = container.querySelector<HTMLDivElement>(
@@ -20,21 +38,14 @@ export function ResumePdfViewer({
     return viewport;
   }, []);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(max-width: 639px)');
-    const updateMobileState = () => setIsMobile(mediaQuery.matches);
-    updateMobileState();
-    mediaQuery.addEventListener('change', updateMobileState);
-    return () => mediaQuery.removeEventListener('change', updateMobileState);
-  }, []);
-
   return (
     <PDFViewer
+      key={isCompact ? 'fit-width' : 'desktop'}
       src={src}
       className="h-[calc(100svh-14rem)] min-h-112 max-h-160 sm:h-160 sm:min-h-0"
       showUpload={false}
       showRotateControls={false}
-      defaultZoom={1.25}
+      defaultZoom={isCompact ? 'fit-width' : 1.15}
       fileName={fileName}
       showSearchControls={false}
       showToolbar={!isMobile}

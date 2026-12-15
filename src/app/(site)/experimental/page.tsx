@@ -31,43 +31,49 @@ export default async function ExperimentalPage() {
       </header>
 
       <div className="grid gap-3.5 sm:grid-cols-2">
-        {experiments.map((item) => (
-          <article
-            key={item.slug}
-            className="flex flex-col justify-between rounded-2xl border border-dashed border-neutral-300 bg-neutral-100/40 p-5 dark:border-neutral-800 dark:bg-neutral-900/20"
-          >
-            <div>
-              <h2 className="font-sans text-base font-semibold tracking-tight text-foreground">
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:underline underline-offset-4"
-                >
-                  <span>{item.name}</span>
-                  <ArrowUpRight className="size-3.5 text-muted-foreground" />
-                </a>
-              </h2>
-              <p className="mt-0.5 font-mono text-[11.5px] text-muted-foreground">
-                {item.tagline}
-              </p>
-              <p className="mt-2.5 font-sans text-sm leading-[1.62] text-muted-foreground text-pretty">
-                {item.description}
-              </p>
-            </div>
+        {experiments.length === 0 ? (
+          <p className="col-span-full rounded-2xl border border-dashed border-neutral-300 py-10 text-center font-mono text-xs text-muted-foreground dark:border-neutral-800">
+            No experiments published yet.
+          </p>
+        ) : (
+          experiments.map((item) => (
+            <article
+              key={item.slug}
+              className="flex min-w-0 flex-col justify-between rounded-2xl border border-dashed border-neutral-300 bg-neutral-100/40 p-5 dark:border-neutral-800 dark:bg-neutral-900/20"
+            >
+              <div className="min-w-0">
+                <h2 className="min-w-0 font-sans text-base font-semibold tracking-tight wrap-anywhere text-foreground">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex max-w-full items-center gap-1 hover:underline underline-offset-4"
+                  >
+                    <span className="min-w-0 wrap-anywhere">{item.name}</span>
+                    <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground" />
+                  </a>
+                </h2>
+                <p className="mt-0.5 font-mono text-[11.5px] wrap-anywhere text-muted-foreground">
+                  {item.tagline}
+                </p>
+                <p className="mt-2.5 font-sans text-sm leading-[1.62] wrap-anywhere text-muted-foreground text-pretty">
+                  {item.description}
+                </p>
+              </div>
 
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {item.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-md border border-border/70 bg-background/70 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </article>
-        ))}
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {item.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="max-w-full truncate rounded-md border border-border/70 bg-background/70 px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))
+        )}
       </div>
     </main>
   );

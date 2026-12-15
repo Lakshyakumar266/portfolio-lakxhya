@@ -144,20 +144,20 @@ export function PlayerControls({
           {nowPlayingLabel}
         </p>
         {originalUrl ? (
-          <div className="inline-block max-w-full">
+          <div className="inline-block max-w-full min-w-0">
             <LinkPreview
               url={originalUrl}
-              className="inline-flex items-center gap-1 truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl font-schibsted underline decoration-dashed decoration-1 underline-offset-4 hover:decoration-solid transition-all"
+              className="inline-flex max-w-full min-w-0 items-center gap-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl font-schibsted underline decoration-dashed decoration-1 underline-offset-4 hover:decoration-solid transition-all"
             >
-              <span className="truncate">{title}</span>
+              <span className="min-w-0 truncate">{title}</span>
             </LinkPreview>
           </div>
         ) : (
-          <h3 className="truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl font-schibsted">
+          <h3 className="max-w-full truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl font-schibsted">
             {title}
           </h3>
         )}
-        <p className="mt-0.5 text-sm font-medium text-muted-foreground font-inter">
+        <p className="mt-0.5 max-w-full truncate text-sm font-medium text-muted-foreground font-inter">
           {artist}
         </p>
       </div>

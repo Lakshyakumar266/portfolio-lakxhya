@@ -380,7 +380,7 @@ export function LanguageIcon({
       {/* Subtle hover tooltip matching MagicUI / ramx micro-label */}
       <span
         role="tooltip"
-        className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-neutral-300 bg-neutral-900 px-1.5 py-0.5 font-mono text-[10px] text-neutral-100 opacity-0 shadow-xs transition-opacity duration-150 group-hover/lang:opacity-100 dark:border-neutral-700"
+        className="pointer-events-none invisible absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded border border-neutral-300 bg-neutral-900 px-1.5 py-0.5 font-mono text-[10px] text-neutral-100 opacity-0 shadow-xs transition-[opacity,visibility] duration-150 group-first/lang:left-0 group-first/lang:translate-x-0 group-hover/lang:visible group-hover/lang:opacity-100 dark:border-neutral-700"
       >
         {item.name}
       </span>

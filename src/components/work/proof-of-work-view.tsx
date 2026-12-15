@@ -129,7 +129,7 @@ function ExperiencePositionRow({
                         aria-hidden="true"
                         className="mt-[0.58em] size-1 shrink-0 rounded-full bg-muted-foreground/60"
                       />
-                      <span>{bullet}</span>
+                      <span className="min-w-0 wrap-anywhere">{bullet}</span>
                     </li>
                   ))}
                 </ul>
@@ -215,7 +215,7 @@ function ProjectCard({
               ease: [0.22, 1, 0.36, 1],
             }
       }
-      className="group/card relative flex h-full flex-col rounded-xl border border-neutral-200/90 bg-neutral-50/50 p-1.5 shadow-xs transition-[border-color,box-shadow] duration-200 ease-out hover:border-neutral-400/90 hover:shadow-md dark:border-neutral-800/90 dark:bg-[#0e0e0f] dark:hover:border-neutral-700"
+      className="group/card relative flex h-full min-w-0 flex-col rounded-xl border border-neutral-200/90 bg-neutral-50/50 p-1.5 shadow-xs transition-[border-color,box-shadow] duration-200 ease-out hover:border-neutral-400/90 hover:shadow-md dark:border-neutral-800/90 dark:bg-[#0e0e0f] dark:hover:border-neutral-700"
     >
       {primaryHref ? (
         <a
@@ -233,9 +233,9 @@ function ProjectCard({
         </div>
       )}
 
-      <div className="flex flex-1 flex-col gap-1.5 px-2 pt-2.5 pb-1.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 px-2 pt-2.5 pb-1.5">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-sans text-base font-semibold leading-tight text-balance text-foreground">
+          <h3 className="min-w-0 font-sans text-base font-semibold leading-tight text-balance wrap-anywhere text-foreground">
             {primaryHref ? (
               <a
                 href={primaryHref}
@@ -254,7 +254,7 @@ function ProjectCard({
           </span>
         </div>
 
-        <p className="line-clamp-2 text-[13px] leading-[1.55] text-pretty text-muted-foreground">
+        <p className="line-clamp-2 text-[13px] leading-[1.55] text-pretty wrap-anywhere text-muted-foreground">
           {project.description}
         </p>
 
@@ -278,7 +278,7 @@ function ProjectCard({
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.title} GitHub repository`}
-                className="relative z-10 inline-flex size-5 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
+                className="relative z-10 inline-flex size-6 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground"
               >
                 <GithubIcon className="size-3.5" />
               </a>
@@ -434,7 +434,7 @@ export function ProofOfWorkView({
         <div
           role="tablist"
           aria-label="Proof of work sections"
-          className="inline-flex items-center gap-1 rounded-xl border border-dashed border-neutral-300 bg-neutral-100/60 p-1 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-900/40"
+          className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-xl border border-dashed border-neutral-300 bg-neutral-100/60 p-1 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-900/40"
         >
           {(
             [
@@ -493,78 +493,86 @@ export function ProofOfWorkView({
             }
             className="divide-y divide-dashed divide-neutral-300 border-y border-dashed border-neutral-300 dark:divide-neutral-800 dark:border-neutral-800"
           >
-            {experiences.map((exp, expIdx) => (
-              <motion.article
-                key={exp.slug}
-                id={exp.slug}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={
-                  shouldReduceMotion
-                    ? { duration: 0 }
-                    : {
-                        duration: 0.28,
-                        delay: expIdx * 0.05,
-                        ease: [0.22, 1, 0.36, 1],
-                      }
-                }
-                className="space-y-5 py-6"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      className="flex size-6 items-center justify-center rounded-md border border-neutral-300 bg-neutral-100 font-mono text-[11px] font-semibold text-foreground dark:border-neutral-800 dark:bg-neutral-900"
-                    >
-                      {exp.company.slice(0, 1).toUpperCase()}
-                    </span>
-
-                    <h2 className="font-sans text-[17px] font-semibold leading-[1.25] tracking-tight text-foreground">
-                      {exp.companyUrl ? (
-                        <a
-                          href={exp.companyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 hover:underline underline-offset-4"
-                        >
-                          <span>{exp.company}</span>
-                          <ArrowUpRight className="size-3.5 text-muted-foreground" />
-                        </a>
-                      ) : (
-                        exp.company
-                      )}
-                    </h2>
-
-                    {exp.isCurrent && (
+            {experiences.length === 0 ? (
+              <p className="py-8 text-center font-mono text-xs text-muted-foreground">
+                No work experience entries published yet.
+              </p>
+            ) : (
+              experiences.map((exp, expIdx) => (
+                <motion.article
+                  key={exp.slug}
+                  id={exp.slug}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : {
+                          duration: 0.28,
+                          delay: expIdx * 0.05,
+                          ease: [0.22, 1, 0.36, 1],
+                        }
+                  }
+                  className="space-y-5 py-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2.5">
                       <span
-                        title="Ongoing role"
-                        aria-label="Ongoing role"
-                        className="relative flex size-2 items-center justify-center"
+                        aria-hidden="true"
+                        className="flex size-6 shrink-0 items-center justify-center rounded-md border border-neutral-300 bg-neutral-100 font-mono text-[11px] font-semibold text-foreground dark:border-neutral-800 dark:bg-neutral-900"
                       >
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/75" />
-                        <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                        {exp.company.slice(0, 1).toUpperCase()}
                       </span>
-                    )}
+
+                      <h2 className="min-w-0 font-sans text-[17px] font-semibold leading-[1.25] tracking-tight wrap-anywhere text-foreground">
+                        {exp.companyUrl ? (
+                          <a
+                            href={exp.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex max-w-full items-center gap-1 hover:underline underline-offset-4"
+                          >
+                            <span className="min-w-0 wrap-anywhere">
+                              {exp.company}
+                            </span>
+                            <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground" />
+                          </a>
+                        ) : (
+                          exp.company
+                        )}
+                      </h2>
+
+                      {exp.isCurrent && (
+                        <span
+                          title="Ongoing role"
+                          aria-label="Ongoing role"
+                          className="relative flex size-2 shrink-0 items-center justify-center"
+                        >
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/75" />
+                          <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {exp.location} · {exp.workMode}
+                    </p>
                   </div>
 
-                  <p className="font-mono text-xs text-muted-foreground">
-                    {exp.location} · {exp.workMode}
-                  </p>
-                </div>
-
-                <div className="space-y-0">
-                  {exp.positions.map((pos, posIdx) => (
-                    <ExperiencePositionRow
-                      key={`${exp.slug}-${pos.title}-${posIdx}`}
-                      position={pos}
-                      defaultOpen={expIdx === 0 || posIdx === 0}
-                      isLast={posIdx === exp.positions.length - 1}
-                      shouldReduceMotion={shouldReduceMotion}
-                    />
-                  ))}
-                </div>
-              </motion.article>
-            ))}
+                  <div className="space-y-0">
+                    {exp.positions.map((pos, posIdx) => (
+                      <ExperiencePositionRow
+                        key={`${exp.slug}-${pos.title}-${posIdx}`}
+                        position={pos}
+                        defaultOpen={expIdx === 0 || posIdx === 0}
+                        isLast={posIdx === exp.positions.length - 1}
+                        shouldReduceMotion={shouldReduceMotion}
+                      />
+                    ))}
+                  </div>
+                </motion.article>
+              ))
+            )}
           </motion.section>
         ) : (
           <motion.section
@@ -581,16 +589,22 @@ export function ProofOfWorkView({
             className="space-y-10"
           >
             {/* Featured Projects Grid */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {mainProjects.map((project, idx) => (
-                <ProjectCard
-                  key={project.slug}
-                  project={project}
-                  idx={idx}
-                  shouldReduceMotion={shouldReduceMotion}
-                />
-              ))}
-            </div>
+            {mainProjects.length === 0 && miniProjects.length === 0 ? (
+              <p className="rounded-xl border border-dashed border-neutral-300 py-10 text-center font-mono text-xs text-muted-foreground dark:border-neutral-800">
+                No projects published yet.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {mainProjects.map((project, idx) => (
+                  <ProjectCard
+                    key={project.slug}
+                    project={project}
+                    idx={idx}
+                    shouldReduceMotion={shouldReduceMotion}
+                  />
+                ))}
+              </div>
+            )}
 
             {/* Mini / Side projects collapsible list matching ramx.in/projects */}
             {miniProjects.length > 0 && (

@@ -22,22 +22,30 @@ export function SmoothScroll() {
     });
     lenisRef.current = lenis;
 
-    if (document.documentElement.dataset.pageLoading === 'true') {
-      lenis.stop();
-    }
-
-    const handleLock = () => lenis.stop();
-    const handleUnlock = () => {
-      lenis.start();
-      requestAnimationFrame(() => lenis.resize());
+    const syncScrollLock = () => {
+      const locked =
+        document.documentElement.dataset.pageLoading === 'true' ||
+        document.documentElement.dataset.themeTransitioning === 'true';
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+        requestAnimationFrame(() => lenis.resize());
+      }
     };
 
-    window.addEventListener('page-loader:lock', handleLock);
-    window.addEventListener('page-loader:unlock', handleUnlock);
+    syncScrollLock();
+
+    window.addEventListener('page-loader:lock', syncScrollLock);
+    window.addEventListener('page-loader:unlock', syncScrollLock);
+    window.addEventListener('theme-transition:lock', syncScrollLock);
+    window.addEventListener('theme-transition:unlock', syncScrollLock);
 
     return () => {
-      window.removeEventListener('page-loader:lock', handleLock);
-      window.removeEventListener('page-loader:unlock', handleUnlock);
+      window.removeEventListener('page-loader:lock', syncScrollLock);
+      window.removeEventListener('page-loader:unlock', syncScrollLock);
+      window.removeEventListener('theme-transition:lock', syncScrollLock);
+      window.removeEventListener('theme-transition:unlock', syncScrollLock);
       lenisRef.current = null;
       lenis.destroy();
     };
@@ -74,8 +82,18 @@ export function SmoothScroll() {
       isAutoSnapping = false;
     };
 
+    const handleThemeLock = () => {
+      clearTimer();
+      isAutoSnapping = false;
+    };
+
     const attemptSnap = () => {
-      if (document.documentElement.dataset.pageLoading === 'true') return;
+      if (
+        document.documentElement.dataset.pageLoading === 'true' ||
+        document.documentElement.dataset.themeTransitioning === 'true'
+      ) {
+        return;
+      }
 
       const navbar = document.getElementById('site-navbar');
       if (!navbar) return;
@@ -126,12 +144,14 @@ export function SmoothScroll() {
     const unsubscribe = lenis.on('scroll', handleScroll);
     window.addEventListener('wheel', cancelSnap, { passive: true });
     window.addEventListener('touchstart', cancelSnap, { passive: true });
+    window.addEventListener('theme-transition:lock', handleThemeLock);
 
     return () => {
       clearTimer();
       unsubscribe();
       window.removeEventListener('wheel', cancelSnap);
       window.removeEventListener('touchstart', cancelSnap);
+      window.removeEventListener('theme-transition:lock', handleThemeLock);
     };
   }, [pathname]);
 

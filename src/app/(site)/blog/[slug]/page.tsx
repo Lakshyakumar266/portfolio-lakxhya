@@ -189,11 +189,11 @@ export default async function BlogPostPage({ params }: PageProps) {
             <span>{post.readTime}</span>
           </div>
 
-          <h1 className="font-sans text-2xl font-bold leading-[1.2] tracking-tight text-balance text-foreground sm:text-3xl">
+          <h1 className="font-sans text-2xl font-bold leading-[1.2] tracking-tight text-balance wrap-anywhere text-foreground sm:text-3xl">
             {post.title}
           </h1>
 
-          <p className="max-w-[65ch] font-sans text-[15px] leading-[1.6] text-pretty text-muted-foreground">
+          <p className="max-w-[65ch] font-sans text-[15px] leading-[1.6] text-pretty wrap-anywhere text-muted-foreground">
             {post.excerpt}
           </p>
 
@@ -230,7 +230,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               data={
                 post.contentLexical as Parameters<typeof RichText>[0]['data']
               }
-              className="space-y-5 font-sans text-[15px] leading-[1.7] text-muted-foreground [&>h2]:pt-3 [&>h2]:font-sans [&>h2]:text-xl [&>h2]:font-semibold [&>h2]:tracking-tight [&>h2]:text-foreground [&>h3]:pt-2 [&>h3]:font-sans [&>h3]:text-[17px] [&>h3]:font-semibold [&>h3]:text-foreground [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4"
+              className="space-y-5 font-sans text-[15px] leading-[1.7] wrap-anywhere text-muted-foreground [&>h2]:pt-3 [&>h2]:font-sans [&>h2]:text-xl [&>h2]:font-semibold [&>h2]:tracking-tight [&>h2]:text-foreground [&>h3]:pt-2 [&>h3]:font-sans [&>h3]:text-[17px] [&>h3]:font-semibold [&>h3]:text-foreground [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&_pre]:overflow-x-auto [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a]:wrap-anywhere"
             />
           ) : (
             <MarkdownFallback body={post.markdownBody} />
@@ -251,13 +251,13 @@ export default async function BlogPostPage({ params }: PageProps) {
               <Link
                 key={item.slug}
                 href={`/blog/${item.slug}`}
-                className="group flex flex-col justify-between gap-2 rounded-xl border border-neutral-200/90 bg-neutral-50/40 p-4 transition-colors hover:border-neutral-400 dark:border-neutral-800/90 dark:bg-[#0f0f0f]/80 dark:hover:border-neutral-700"
+                className="group flex min-w-0 flex-col justify-between gap-2 rounded-xl border border-neutral-200/90 bg-neutral-50/40 p-4 transition-colors hover:border-neutral-400 dark:border-neutral-800/90 dark:bg-[#0f0f0f]/80 dark:hover:border-neutral-700"
               >
                 <div className="flex items-center justify-between gap-2 font-mono text-[11px] tabular-nums text-muted-foreground">
                   <span>{item.publishedAt}</span>
-                  <ArrowUpRight className="size-3.5 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                  <ArrowUpRight className="size-3.5 shrink-0 opacity-60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
                 </div>
-                <h2 className="font-sans text-[14px] font-semibold leading-[1.35] text-foreground group-hover:underline underline-offset-4">
+                <h2 className="font-sans text-[14px] font-semibold leading-[1.35] wrap-anywhere text-foreground group-hover:underline underline-offset-4">
                   {item.title}
                 </h2>
               </Link>

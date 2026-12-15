@@ -10,6 +10,7 @@ import {
   preloadThemeAudio,
   stopThemeTransitionSound,
 } from '@/lib/theme-sound';
+import { lockThemeScroll, unlockThemeScroll } from '@/lib/theme-scroll-lock';
 
 const DEFAULT_GIF_URL = '/animations/giphy-mask.gif';
 const DEFAULT_MUSIC_URL = '/audio/shikanoko.mp3';
@@ -95,6 +96,7 @@ export function ModeToggle({
     () => false,
   );
   const cleanupTimerRef = React.useRef<number | null>(null);
+  const lockTokenRef = React.useRef<number | null>(null);
 
   React.useEffect(() => {
     injectBaseStyles();
@@ -111,6 +113,10 @@ export function ModeToggle({
     return () => {
       if (cleanupTimerRef.current !== null) {
         window.clearTimeout(cleanupTimerRef.current);
+      }
+      if (lockTokenRef.current !== null) {
+        unlockThemeScroll(lockTokenRef.current);
+        lockTokenRef.current = null;
       }
       stopThemeTransitionSound();
     };
@@ -210,25 +216,44 @@ export function ModeToggle({
       `;
       document.head.appendChild(styleElement);
 
+      const lockToken = lockThemeScroll();
+      lockTokenRef.current = lockToken;
+
+      const releaseScrollLock = () => {
+        unlockThemeScroll(lockToken);
+        if (lockTokenRef.current === lockToken) {
+          lockTokenRef.current = null;
+        }
+      };
+
       void playThemeTransitionSound({
         durationMs: duration,
         toDark: willBeDark,
         musicUrl,
       });
 
+      let transition: ViewTransition | null = null;
       try {
-        await document.startViewTransition(() => {
+        transition = document.startViewTransition(() => {
           flushSync(() => {
             setTheme(nextTheme);
           });
           document.documentElement.classList.toggle('dark', willBeDark);
-        }).ready;
+        });
+        await transition.ready;
       } catch {
         // Transition skipped or aborted; theme is still applied.
       }
 
+      if (transition) {
+        void transition.finished.then(releaseScrollLock, releaseScrollLock);
+      } else {
+        releaseScrollLock();
+      }
+
       cleanupTimerRef.current = window.setTimeout(() => {
         document.getElementById(ANIMATION_STYLE_ID)?.remove();
+        releaseScrollLock();
         cleanupTimerRef.current = null;
       }, duration);
     },
