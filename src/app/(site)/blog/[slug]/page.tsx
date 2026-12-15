@@ -42,8 +42,8 @@ export async function generateMetadata({
       ? post.thumbnailUrl
       : absoluteUrl(post.thumbnailUrl)
     : null;
-  const ogImageUrl = resolvedImage ?? absoluteUrl('/opengraph-image');
-  const twitterImageUrl = resolvedImage ?? absoluteUrl('/twitter-image');
+  const ogImageUrl = resolvedImage ?? absoluteUrl('/og-image.png');
+  const twitterImageUrl = resolvedImage ?? absoluteUrl('/og-image.png');
 
   return {
     title: metaTitle,

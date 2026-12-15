@@ -85,8 +85,8 @@ export const viewport: Viewport = {
 };
 
 const SITE_TITLE = `${PERSON.name} — System Architect & Full-Stack CTO`;
-const OG_IMAGE_URL = absoluteUrl('/opengraph-image');
-const TWITTER_IMAGE_URL = absoluteUrl('/twitter-image');
+const OG_IMAGE_URL = absoluteUrl('/og-image.png');
+const TWITTER_IMAGE_URL = absoluteUrl('/og-image.png');
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

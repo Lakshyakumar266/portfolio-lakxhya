@@ -611,8 +611,8 @@ export function buildPageMetadata({
   type?: 'website' | 'profile';
 }): Metadata {
   const fullTitle = `${title} | ${PERSON.name}`;
-  const ogImage = absoluteUrl('/opengraph-image');
-  const twitterImage = absoluteUrl('/twitter-image');
+  const ogImage = absoluteUrl('/og-image.png');
+  const twitterImage = absoluteUrl('/og-image.png');
   const metaDescription = truncateMeta(description, 155);
   const socialDescription = truncateMeta(description, 125);
 

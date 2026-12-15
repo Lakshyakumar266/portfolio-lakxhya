@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       images: [
         PERSON.avatarUrl,
         PERSON.portraitUrl,
-        absoluteUrl('/opengraph-image'),
+        absoluteUrl('/og-image.png'),
       ],
     },
     {
@@ -23,14 +23,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
-      images: [absoluteUrl('/opengraph-image')],
+      images: [absoluteUrl('/og-image.png')],
     },
     {
       url: absoluteUrl('/blog'),
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.85,
-      images: [absoluteUrl('/opengraph-image')],
+      images: [absoluteUrl('/og-image.png')],
     },
     {
       url: absoluteUrl('/resume'),
