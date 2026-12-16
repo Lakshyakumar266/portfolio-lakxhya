@@ -1,5 +1,7 @@
 import { OrderableListGuard as OrderableListGuard_c57a26233c68ed3131eb90974be3940d } from '@/components/admin/orderable-list-guard';
 import { ProjectsBulkActions as ProjectsBulkActions_588286f9d4857b49fbe60f7408821e8f } from '@/components/admin/projects-bulk-actions';
+import { ImageKitAudioUploadField as ImageKitAudioUploadField_music_audio } from '@/components/admin/imagekit-upload-field';
+import { ImageKitArtworkUploadField as ImageKitArtworkUploadField_music_artwork } from '@/components/admin/imagekit-upload-field';
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc';
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc';
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc';
@@ -23,6 +25,8 @@ import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93
 import { UnderlineFeatureClient as UnderlineFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client';
 import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client';
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client';
+import { ImageKitAudioUploadField as ImageKitAudioUploadField_b4b5e63598ba4b76e3c2b7b56c4ac437 } from '@/components/admin/imagekit-upload-field';
+import { ImageKitArtworkUploadField as ImageKitArtworkUploadField_b4b5e63598ba4b76e3c2b7b56c4ac437 } from '@/components/admin/imagekit-upload-field';
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc';
 
 /** @type import('payload').ImportMap */
@@ -31,6 +35,10 @@ export const importMap = {
     OrderableListGuard_c57a26233c68ed3131eb90974be3940d,
   '@/components/admin/projects-bulk-actions#ProjectsBulkActions':
     ProjectsBulkActions_588286f9d4857b49fbe60f7408821e8f,
+  '@/components/admin/imagekit-upload-field#ImageKitAudioUploadField':
+    ImageKitAudioUploadField_music_audio,
+  '@/components/admin/imagekit-upload-field#ImageKitArtworkUploadField':
+    ImageKitArtworkUploadField_music_artwork,
   '@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell':
     RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   '@payloadcms/richtext-lexical/rsc#RscEntryLexicalField':
@@ -77,6 +85,10 @@ export const importMap = {
     BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   '@payloadcms/richtext-lexical/client#ItalicFeatureClient':
     ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  '@/components/admin/imagekit-upload-field#ImageKitAudioUploadField':
+    ImageKitAudioUploadField_b4b5e63598ba4b76e3c2b7b56c4ac437,
+  '@/components/admin/imagekit-upload-field#ImageKitArtworkUploadField':
+    ImageKitArtworkUploadField_b4b5e63598ba4b76e3c2b7b56c4ac437,
   '@payloadcms/next/rsc#CollectionCards':
     CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
 };

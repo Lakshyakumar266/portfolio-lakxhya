@@ -23,6 +23,14 @@ export function thumbnailAsset(file: string): string {
   return `${endpoint}/thumbnails/${file}?v=2`;
 }
 
+export function musicAsset(file: string): string {
+  const endpoint = (
+    process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT ??
+    'https://ik.imagekit.io/lksimgshub'
+  ).replace(/\/+$/, '');
+  return `${endpoint}/music/${file}`;
+}
+
 export const PERSON = {
   name: 'Lakshya Kumar',
   givenName: 'Lakshya',
@@ -481,6 +489,58 @@ export interface BlogPostEntry {
   isDummy: boolean;
   publishedAt: string;
 }
+
+export interface MusicTrackEntry {
+  slug: string;
+  title: string;
+  artist: string;
+  artworkUrl: string;
+  audioUrl: string;
+  originalUrl?: string | null;
+}
+
+export const MUSIC_TRACKS: readonly MusicTrackEntry[] = [
+  {
+    slug: 'self-control',
+    title: 'Self Control',
+    artist: 'Laura Branigan',
+    artworkUrl: musicAsset('self-control.png'),
+    audioUrl: musicAsset('self-control.mp3'),
+    originalUrl: 'https://open.spotify.com/track/6JNJERZGJwDVgkmbohBw7u',
+  },
+  {
+    slug: '100-million',
+    title: '100 Million',
+    artist: 'Karan Aujla, DIVINE',
+    artworkUrl: musicAsset('100-million.jpg'),
+    audioUrl: musicAsset('100-million.mp3'),
+    originalUrl: 'https://open.spotify.com/track/4d9L3a4gE2t6m195QxP1gD',
+  },
+  {
+    slug: 'admirin-you',
+    title: "Admirin' You",
+    artist: 'Karan Aujla, Ikky, Preston Pablo',
+    artworkUrl: musicAsset('admirin-you.png'),
+    audioUrl: musicAsset('admirin-you.mp3'),
+    originalUrl: 'https://open.spotify.com/track/6NJ8Z5GDoHe47R6gGX6sLq',
+  },
+  {
+    slug: 'mf-gabhru',
+    title: 'MF Gabhru',
+    artist: 'Karan Aujla • P-POP CULTURE',
+    artworkUrl: musicAsset('mf-gabhru.jpg'),
+    audioUrl: musicAsset('mf-gabhru.mp3'),
+    originalUrl: 'https://open.spotify.com/track/1jjmRJyc4A8bzH9PlLQdG3',
+  },
+  {
+    slug: 'i-really-do',
+    title: 'I Really Do...',
+    artist: 'Karan Aujla, Ikky • P-POP CULTURE',
+    artworkUrl: musicAsset('p-pop-culture.jpg'),
+    audioUrl: musicAsset('i-really-do.mp3'),
+    originalUrl: 'https://open.spotify.com/track/2Dp6icDc5dvYnWvxZOjj75',
+  },
+];
 
 export const DUMMY_BLOG_POSTS: readonly BlogPostEntry[] = [
   {

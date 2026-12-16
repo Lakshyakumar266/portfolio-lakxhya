@@ -5,7 +5,11 @@ import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { LinkPreview } from '@/components/ui/link-preview';
-import { DEFAULT_LONG_BIO, DEFAULT_SHORT_BIO_POINTS } from '@/lib/site';
+import {
+  DEFAULT_LONG_BIO,
+  DEFAULT_SHORT_BIO_POINTS,
+  type MusicTrackEntry,
+} from '@/lib/site';
 import Player from './Player';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -27,11 +31,13 @@ export function About({
   highlights = HIGHLIGHTS,
   shortBioPoints,
   longBio,
+  musicTracks,
 }: {
   subtitle?: string;
   highlights?: readonly string[];
   shortBioPoints?: readonly string[];
   longBio?: readonly string[];
+  musicTracks?: readonly MusicTrackEntry[];
 }) {
   const [mode, setMode] = React.useState<BioLength>('default');
   const shouldReduceMotion = useReducedMotion();
@@ -351,7 +357,7 @@ export function About({
         </div>
 
         {/* Fused Original Vinyl Player */}
-        <Player />
+        <Player tracks={musicTracks} />
       </div>
     </motion.section>
   );

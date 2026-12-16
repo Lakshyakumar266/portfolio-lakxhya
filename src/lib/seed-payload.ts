@@ -4,6 +4,7 @@ import {
   DEFAULT_SHORT_BIO_POINTS,
   DUMMY_BLOG_POSTS,
   EXPERIMENTS,
+  MUSIC_TRACKS,
   PERSON,
   PROJECTS,
   SEED_LANGUAGES,
@@ -197,6 +198,28 @@ export async function seedPayloadCollections(payload: Payload): Promise<void> {
         }
       }
 
+      // 5b. Seed Music tracks if empty
+      const existingMusic = await payload.find({
+        collection: 'music',
+        limit: 1,
+      });
+      if (existingMusic.totalDocs === 0) {
+        for (const track of MUSIC_TRACKS) {
+          await payload.create({
+            collection: 'music',
+            data: {
+              slug: track.slug,
+              title: track.title,
+              artist: track.artist,
+              audioUrl: track.audioUrl,
+              artworkUrl: track.artworkUrl,
+              originalUrl: track.originalUrl ?? '',
+              published: true,
+            },
+          });
+        }
+      }
+
       // 6. Repair invalid/missing fractional _order keys & stale list sort prefs
       const BASE36 = '0123456789abcdefghijklmnopqrstuvwxyz';
       const toOrderKey = (idx: number) => {
@@ -207,7 +230,8 @@ export async function seedPayloadCollections(payload: Payload): Promise<void> {
       };
 
       const orderableCollections: Array<{
-        slug: 'projects' | 'work-experiences' | 'posts' | 'experiments';
+        slug:
+          'projects' | 'work-experiences' | 'posts' | 'experiments' | 'music';
         preferredOrder: readonly string[];
       }> = [
         { slug: 'projects', preferredOrder: PROJECTS.map((p) => p.slug) },
@@ -219,6 +243,10 @@ export async function seedPayloadCollections(payload: Payload): Promise<void> {
         {
           slug: 'experiments',
           preferredOrder: EXPERIMENTS.map((e) => e.slug),
+        },
+        {
+          slug: 'music',
+          preferredOrder: MUSIC_TRACKS.map((m) => m.slug),
         },
       ];
 
@@ -273,6 +301,7 @@ export async function seedPayloadCollections(payload: Payload): Promise<void> {
               'collection-work-experiences',
               'collection-posts',
               'collection-experiments',
+              'collection-music',
             ],
           },
         },

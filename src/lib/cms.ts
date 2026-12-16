@@ -5,6 +5,7 @@ import {
   DEFAULT_SHORT_BIO_POINTS,
   DUMMY_BLOG_POSTS,
   EXPERIMENTS,
+  MUSIC_TRACKS,
   PERSON,
   PROJECTS,
   SEED_LANGUAGES,
@@ -12,6 +13,7 @@ import {
   type BlogPostEntry,
   type ExperimentEntry,
   type LanguageSpec,
+  type MusicTrackEntry,
   type ProjectEntry,
   type WorkExperienceEntry,
 } from '@/lib/site';
@@ -376,5 +378,43 @@ export async function getCmsExperiments(): Promise<{
     };
   } catch {
     return { items: [...EXPERIMENTS], source: 'fallback' };
+  }
+}
+
+export async function getCmsMusicTracks(): Promise<{
+  items: MusicTrackEntry[];
+  source: 'payload' | 'fallback';
+}> {
+  if (!hasDbEnv()) {
+    return { items: [...MUSIC_TRACKS], source: 'fallback' };
+  }
+  try {
+    const payload = await getPayload({ config: configPromise });
+    const res = await payload.find({
+      collection: 'music',
+      where: { published: { equals: true } },
+      sort: '_order',
+      limit: 100,
+    });
+    if (!res.docs || res.docs.length === 0) {
+      return { items: [...MUSIC_TRACKS], source: 'fallback' };
+    }
+
+    return {
+      source: 'payload',
+      items: res.docs.map((doc) => {
+        const d = doc as unknown as Record<string, unknown>;
+        return {
+          slug: String(d.slug ?? ''),
+          title: String(d.title ?? ''),
+          artist: String(d.artist ?? ''),
+          artworkUrl: String(d.artworkUrl ?? ''),
+          audioUrl: String(d.audioUrl ?? ''),
+          originalUrl: d.originalUrl ? String(d.originalUrl) : null,
+        };
+      }),
+    };
+  } catch {
+    return { items: [...MUSIC_TRACKS], source: 'fallback' };
   }
 }

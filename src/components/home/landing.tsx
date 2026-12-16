@@ -1,6 +1,7 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
+import type { MusicTrackEntry } from '@/lib/site';
 import { About } from './about';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -10,11 +11,13 @@ export function Landing({
   highlights,
   shortBioPoints,
   longBio,
+  musicTracks,
 }: {
   aboutSubtitle?: string;
   highlights?: readonly string[];
   shortBioPoints?: readonly string[];
   longBio?: readonly string[];
+  musicTracks?: readonly MusicTrackEntry[];
 }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -36,6 +39,7 @@ export function Landing({
         highlights={highlights}
         shortBioPoints={shortBioPoints}
         longBio={longBio}
+        musicTracks={musicTracks}
       />
 
       <div

@@ -97,7 +97,7 @@ function MarkdownFallback({ body }: { body: string }) {
           return (
             <h2
               key={idx}
-              className="pt-3 font-sans text-xl font-semibold leading-[1.25] tracking-tight text-balance text-foreground"
+              className="pt-3 font-sans text-xl font-semibold leading-tight tracking-tight text-balance text-foreground"
             >
               {block.slice(3)}
             </h2>

@@ -12,6 +12,7 @@ import { WorkExperiences } from './collections/WorkExperiences';
 import { Projects } from './collections/Projects';
 import { Posts } from './collections/Posts';
 import { Experiments } from './collections/Experiments';
+import { Music } from './collections/Music';
 import { SiteProfile } from './globals/SiteProfile';
 import { seedPayloadCollections } from './lib/seed-payload';
 
@@ -37,6 +38,7 @@ export default buildConfig({
     Projects,
     Posts,
     Experiments,
+    Music,
   ],
   globals: [SiteProfile],
   editor: lexicalEditor(),

@@ -1,12 +1,15 @@
 import { Landing } from '@/components/home/landing';
 import { QuoteSection } from '@/components/home/quote-section';
-import { getCmsSiteProfile } from '@/lib/cms';
+import { getCmsMusicTracks, getCmsSiteProfile } from '@/lib/cms';
 import { buildHomeJsonLd, serializeJsonLd } from '@/lib/site';
 
 export const revalidate = 3600;
 
 export default async function Home() {
-  const profile = await getCmsSiteProfile();
+  const [profile, { items: musicTracks }] = await Promise.all([
+    getCmsSiteProfile(),
+    getCmsMusicTracks(),
+  ]);
   const homeJsonLd = buildHomeJsonLd();
 
   return (
@@ -20,6 +23,7 @@ export default async function Home() {
         highlights={profile.highlights}
         shortBioPoints={profile.shortBioPoints}
         longBio={profile.longBio}
+        musicTracks={musicTracks}
       />
       <QuoteSection
         quoteText={profile.quoteText}

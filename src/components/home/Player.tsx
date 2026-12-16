@@ -1,63 +1,30 @@
 import React, { useState } from 'react';
+import { MUSIC_TRACKS, type MusicTrackEntry } from '@/lib/site';
 import { VinylPlayer } from '../vinyl-player/vinyl-player';
 
-const TRACKS = [
-  {
-    title: 'Self Control',
-    artist: 'Laura Branigan',
-    artwork: '/music/self-control.png',
-    audioSrc: '/music/Laura-Branigan-Self_Control.mp3',
-    originalUrl: 'https://open.spotify.com/track/6JNJERZGJwDVgkmbohBw7u',
-  },
-  {
-    title: '100 Million',
-    artist: 'Karan Aujla, DIVINE',
-    artwork: '/music/100-million.jpg',
-    audioSrc: '/music/100 Million - Karan Aujla.mp3',
-    originalUrl: 'https://open.spotify.com/track/4d9L3a4gE2t6m195QxP1gD',
-  },
-  {
-    title: "Admirin' You",
-    artist: 'Karan Aujla, Ikky, Preston Pablo',
-    artwork: '/music/admirin-you.png',
-    audioSrc: '/music/Admirin You - Karan Aujla.mp3',
-    originalUrl: 'https://open.spotify.com/track/6NJ8Z5GDoHe47R6gGX6sLq',
-  },
-  {
-    title: 'MF Gabhru',
-    artist: 'Karan Aujla • P-POP CULTURE',
-    artwork: '/music/mf-gabhru.jpg',
-    audioSrc: '/music/Mf Gabhru - Karan Aujla.mp3',
-    originalUrl: 'https://open.spotify.com/track/1jjmRJyc4A8bzH9PlLQdG3',
-  },
-  {
-    title: 'I Really Do...',
-    artist: 'Karan Aujla, Ikky • P-POP CULTURE',
-    artwork: '/music/p-pop-culture.jpg',
-    audioSrc: '/music/Karan_Aujla_Ikky_-_I_Really_Do..._(mp3.pm).mp3',
-    originalUrl: 'https://open.spotify.com/track/2Dp6icDc5dvYnWvxZOjj75',
-  },
-];
-
-function Player() {
+function Player({ tracks }: { tracks?: readonly MusicTrackEntry[] }) {
+  const list = tracks && tracks.length > 0 ? tracks : MUSIC_TRACKS;
   const [trackIndex, setTrackIndex] = useState(0);
-  const currentTrack = TRACKS[trackIndex];
+  const safeIndex = Math.min(trackIndex, Math.max(list.length - 1, 0));
+  const currentTrack = list[safeIndex];
+
+  if (!currentTrack) return null;
 
   const prevTrack = () => setTrackIndex((i) => Math.max(i - 1, 0));
   const nextTrack = () => {
-    setTrackIndex((i) => (i + 1) % TRACKS.length);
+    setTrackIndex((i) => (i + 1) % list.length);
   };
 
   return (
     <div className="mt-7 border-t border-dashed border-border/80 pt-6">
       <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-6">
         <VinylPlayer
-          key={currentTrack.audioSrc}
+          key={currentTrack.slug || currentTrack.audioUrl}
           title={currentTrack.title}
           artist={currentTrack.artist}
-          artwork={currentTrack.artwork}
-          audioSrc={currentTrack.audioSrc}
-          originalUrl={currentTrack.originalUrl}
+          artwork={currentTrack.artworkUrl}
+          audioSrc={currentTrack.audioUrl}
+          originalUrl={currentTrack.originalUrl ?? undefined}
           visualPosition="right"
           visualProps={{
             className: 'mt-4 sm:mt-6 md:mt-0',
@@ -70,8 +37,8 @@ function Player() {
           controlsProps={{
             className: 'w-full min-w-0 pr-0 md:pr-4',
           }}
-          hasPrev={trackIndex > 0}
-          hasNext={trackIndex < TRACKS.length - 1}
+          hasPrev={safeIndex > 0}
+          hasNext={safeIndex < list.length - 1}
           onPrev={prevTrack}
           onNext={nextTrack}
         />
